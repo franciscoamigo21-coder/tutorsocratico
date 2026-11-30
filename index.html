@@ -3066,7 +3066,7 @@ function groupOf(w){ for(const g of SYNGROUPS){ if(g.some(m=>m===w||m.startsWith
 function retrieve(query,role,limit){
   const base=qWords(query);
   if(base.length===0) return [];
-  const scored=DOCS.filter(d=>d.r.includes(role)).map(d=>{
+  let scored=DOCS.filter(d=>d.r.includes(role)).map(d=>{
     docWords(d);
     let s=0;
     // Se puntúa UNA vez por palabra de la pregunta (por grupo de sinónimos),
@@ -3081,6 +3081,21 @@ function retrieve(query,role,limit){
     if(s>0 && /protocolo|definicion/i.test(normalize(d.t))) s+=0.6;
     return {d,s};
   }).filter(r=>r.s>0).sort((a,b)=>b.s-a.s);
+  // Guarda: documentos sensibles o de tema ESTRECHO no se arrastran por términos
+  // genéricos (ej.: "evaluación" no debe traer la pauta de riesgo suicida).
+  const qn=normalize(query);
+  const NARROW=[
+    {re:/riesgo suicida|suicid|autolesion|autoinfligi/, need:/suicid|autolesion|autoinfligi|salud mental|animo|desmotiv|tristeza|emocional|psicolog|desesperanza|crisis/},
+    {re:/salud mental|psicolog|emocional|desregulacion/, need:/salud mental|psicolog|emocional|desregulacion|animo|ansiedad|angustia|crisis|conducta|contencion/},
+    {re:/abuso sexual|connotacion sexual|vulneracion de derechos|maltrato/, need:/abuso|sexual|vulnerac|maltrato|agresion|tocacion|connotacion/},
+    // Guías de uso (no normativas): solo aplican si la pregunta es de ese tema.
+    {re:/practica docente|redactar un correo|redactar correo|google workspace|classroom|calendar|drive/, need:/correo|email|redact|escrib|mensaje|comunicar|classroom|calendar|drive|tarea|evento|material/}
+  ];
+  scored=scored.filter(r=>{
+    const tn=normalize(r.d.t);
+    for(const n of NARROW){ if(n.re.test(tn) && !n.need.test(qn)) return false; }
+    return true;
+  });
   // Umbral: una coincidencia temática en el título (directa o por sinónimo, >=1.5)
   // basta para responder; lo no relacionado puntúa 0 y se descarta. El recall se
   // mejora con más sinónimos y acrónimos, no bajando el umbral (evita falsos positivos).
@@ -3104,18 +3119,21 @@ function workspaceSources(query,role){
 /* Respuesta extractiva coherente: prioriza las frases más pertinentes del mejor documento. */
 function compose(query,sources,hist){
   const kw=new Set(qWords(query));
-  const parts=[];
-  sources.forEach((src,idx)=>{
-    const sents=src.fragmento.split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
-    const ranked=sents.map(s=>{const w=normalize(s).split(" ");return {s,sc:w.reduce((a,x)=>a+(kw.has(x)?1:0),0)};})
-      .sort((a,b)=>b.sc-a.sc);
-    // Del documento principal se toman hasta 2 frases; de uno secundario, 1.
-    const take=idx===0?2:1;
-    const chosen=(ranked.some(r=>r.sc>0)?ranked.filter(r=>r.sc>0):ranked).slice(0,take);
-    chosen.forEach(c=>parts.push(c.s+" ["+(idx+1)+"]"));
-  });
-  const intro=hist?"Claro. ":"Según los documentos del colegio: ";
-  return intro+parts.join(" ");
+  const src=sources[0];                      // SOLO el mejor documento (no mezclar fuentes)
+  const sents=(src.fragmento||"").split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(s=>s.length>8);
+  const ranked=sents.map(s=>{const w=normalize(s).split(" ");return {s,sc:w.reduce((a,x)=>a+(kw.has(x)?1:0),0)};})
+    .sort((a,b)=>b.sc-a.sc);
+  const relevantes=ranked.filter(r=>r.sc>0);
+  // Si ni la mejor frase del mejor documento comparte términos con la pregunta,
+  // NO arriesgamos un volcado equivocado: respondemos honesto y derivamos.
+  if(!relevantes.length){
+    return "No tengo una norma específica del colegio sobre eso. Te recomiendo revisar el Reglamento Interno o consultarlo con tu profesor/a jefe o Convivencia Escolar. 🙂";
+  }
+  // 1–2 frases pertinentes del mejor documento, y se recorta el largo excesivo.
+  let out=relevantes.slice(0,2).map(r=>r.s).join(" ");
+  if(out.length>420) out=out.slice(0,400).replace(/\s+\S*$/,"")+"…";
+  const intro=hist?"":"Según el reglamento del colegio: ";
+  return intro+out+" [1]";
 }
 
 /* Fecha corta legible: 2026-07-04 → "vie 4 jul". */
