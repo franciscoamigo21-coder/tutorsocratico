@@ -5226,16 +5226,40 @@ function jefBulkRoster(){ return STUDENTS.filter(s=>s.course===JEF_COURSE && s.e
 function bulkBytesToB64(bytes){ let bin=""; const ch=0x8000; for(let i=0;i<bytes.length;i+=ch){ bin+=String.fromCharCode.apply(null, bytes.subarray(i,i+ch)); } return btoa(bin); }
 function bulkNorm(s){ return (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9ñ ]/g," ").replace(/\s+/g," ").trim(); }
 function bulkNameTokens(name){ return bulkNorm(name).split(" ").filter(w=>w.length>=3); }
+/* Distancia de edición acotada (para tolerar tildes mal extraídas del PDF). */
+function bulkLev(a,b,max){
+  const m=a.length,n=b.length; if(Math.abs(m-n)>max) return max+1;
+  let prev=Array.from({length:n+1},(_,i)=>i);
+  for(let i=1;i<=m;i++){ const cur=[i]; let best=i;
+    for(let j=1;j<=n;j++){ const c=a[i-1]===b[j-1]?0:1; const v=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+c); cur[j]=v; if(v<best)best=v; }
+    if(best>max) return max+1; prev=cur;
+  }
+  return prev[n];
+}
+/* ¿El token del nombre aparece en la página? Exacto o con 1 letra de diferencia
+   (acentos extraídos como caracteres raros, letras perdidas, etc.). */
+function bulkTokMatch(tok, words){
+  if(words.has(tok)) return true;
+  for(const w of words){
+    if(w.length<3) continue;
+    const dl=Math.abs(w.length-tok.length);
+    if(tok.length>=4 && dl<=1 && bulkLev(w,tok,1)<=1) return true;
+    if(tok.length>=7 && dl<=2 && w.slice(0,3)===tok.slice(0,3) && bulkLev(w,tok,2)<=2) return true;
+  }
+  return false;
+}
 function bulkMatchPage(pageText, roster){
-  const t=" "+bulkNorm(pageText)+" ";
+  const words=new Set(bulkNorm(pageText).split(" ").filter(w=>w.length>=3));
   const scored=roster.map(s=>{
     const toks=bulkNameTokens(s.name);
-    let found=0; toks.forEach(w=>{ if(t.indexOf(" "+w+" ")>=0) found++; });
+    let found=0; toks.forEach(w=>{ if(bulkTokMatch(w,words)) found++; });
     return {s, total:toks.length, found, cov: toks.length? found/toks.length : 0};
-  }).sort((a,b)=> b.cov-a.cov || b.found-a.found);
+  }).sort((a,b)=> b.found-a.found || b.cov-a.cov);
   const best=scored[0], second=scored[1];
-  if(!best || best.total<2 || best.cov<0.75 || best.found<2) return {student:null, conf:"none"};
-  const sure = best.cov>=0.999 && (!second || second.cov <= best.cov-0.2 || second.found < best.found);
+  // Tolerante: con el nombre, basta con 2 tokens y ≥60% (una página = un estudiante,
+  // así que el correcto es el de más coincidencias). La revisión manual queda de red.
+  if(!best || best.total<2 || best.found<2 || best.cov<0.6) return {student:null, conf:"none"};
+  const sure = best.found===best.total && (!second || second.found < best.found || second.cov <= best.cov-0.2);
   return {student:best.s, conf: sure?"ok":"maybe", cov:best.cov};
 }
 function loadBulkLibs(cb){
