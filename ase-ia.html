@@ -1504,6 +1504,10 @@
         <div class="myp-id"><div class="myp-name">Jefatura de curso</div><div class="myp-sub" id="jefSub"></div></div>
         <button type="button" class="jefedit-btn" id="jefEditBtn" onclick="openJefEdit()">✏️ Editar lista</button>
       </div>
+      <div id="jefDevCourseWrap" style="display:none">
+        <label class="sellbl" style="margin:10px 2px 5px">Curso (perfil maestro)</label>
+        <select id="jefDevCourse" class="selsel" onchange="jefDevCourseChanged()"><option value="">Elige un curso…</option></select>
+      </div>
       <label class="sellbl" style="margin:10px 2px 5px">Estudiante del curso</label>
       <select id="jefStudent" class="selsel" onchange="jefStudentChanged()"><option value="">Selecciona un estudiante…</option></select>
       <div class="myp-grid" id="jefGrid" style="margin-top:12px"></div>
@@ -3705,9 +3709,9 @@ function massBuild(tone){
 const convo=[];let ROLE="student";
 function answer(query){
   const nq=normalize(query);
-  if(GREET.includes(nq)||GREET.some(g=>nq===g)) return {reply:"¡Hola! 👋 Soy ASE-IA. Pregúntame por evaluación, reglamentos, el PEI, protocolos, convivencia, tus tareas o fechas.",docCites:[],cards:[]};
-  if(THANKS.some(t=>nq.startsWith(t))) return {reply:"¡Con gusto! 😊 Si necesitas algo más sobre el colegio, aquí estoy.",docCites:[],cards:[]};
-  if(has(query,OUT_WORDS)) return {reply:OUT_SCOPE,docCites:[],cards:[]};
+  if(GREET.includes(nq)||GREET.some(g=>nq===g)) return {reply:"¡Hola! 👋 Soy ASE-IA. Pregúntame por evaluación, reglamentos, el PEI, protocolos, convivencia, tus tareas o fechas.",docCites:[],cards:[],closed:true};
+  if(THANKS.some(t=>nq.startsWith(t))) return {reply:"¡Con gusto! 😊 Si necesitas algo más sobre el colegio, aquí estoy.",docCites:[],cards:[],closed:true};
+  if(has(query,OUT_WORDS)) return {reply:OUT_SCOPE,docCites:[],cards:[],closed:true};
   const et=emailIntent(query);                                  // ¿pide redactar un correo?
   if(et){
     const d=emailDraft(et);
@@ -4539,6 +4543,22 @@ function answerCorreoApoderado(q){
   if(!s.apEmail) return "El/la estudiante "+s.name+" ("+label+") no tiene un correo de apoderado/a registrado en la planilla. 🙂";
   return {reply:"👪 Apoderado/a de "+s.name+" ("+label+"):\n"+s.apEmail, to:s.apEmail};
 }
+/* Arma la consulta para recuperar fichas: si el mensaje es un seguimiento
+   (corto o referencial: "¿y el plazo?", "y si…", "eso", "entonces…"), le suma
+   el tema de los últimos turnos del usuario para traer los documentos correctos. */
+function chatRetrieveQuery(text){
+  try{
+    const t=afNorm(text);
+    const isFollow = afTokens(text).length<3 ||
+      /^(\s*¿?\s*)(y|e|entonces|ademas|tambien|eso|esa|ese|esos|esas|aquello|entonce|y si|y el|y la|y los|y las|y que|y cual|y cuanto|y cuando|y como|y donde|por que|porque|lo anterior|y eso|y aquello|igual|ok|ya)\b/.test(t);
+    if(isFollow){
+      const prev=[];
+      for(let i=convo.length-1;i>=0 && prev.length<2;i--){ if(convo[i].role==="user") prev.unshift(convo[i].content); }
+      if(prev.length) return prev.join(" ")+" "+text;
+    }
+  }catch(e){}
+  return text;
+}
 async function ask(text){
   text=(text||"").trim();if(!text)return;
   document.getElementById("sugs").innerHTML="";add(text,"user");document.getElementById("q").value="";
@@ -4577,29 +4597,35 @@ async function ask(text){
   let shownCites=local.docCites;            // fichas que se muestran bajo la respuesta
   // Híbrido: Opus 4.8 ENTIENDE la consulta y elige las fichas correctas entre varios
   // candidatos, pero responde SOLO con esos documentos (grounding). Si falla, respaldo local.
-  // Los borradores de correo usan SIEMPRE la redacción local (humana y breve).
-  if(AI_PROXY_URL && local.docCites.length && !local.email){
-    const cands=retrieve(text,ROLE,6);       // candidatos ampliados para que la IA elija
-    try{
-      const res=await fetch(AI_PROXY_URL+(AI_PROXY_URL.includes("?")?"&":"?")+"resource=chat",
-        {method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({question:text,role:ROLE,context:cands.map(c=>({titulo:c.titulo,fragmento:c.fragmento})),history:convo.slice(-6)})});
-      const data=await res.json();
-      if(data&&data.reply) reply=data.reply;
-      if(data&&Array.isArray(data.used)&&data.used.length){
-        const sel=data.used.map(n=>cands[n-1]).filter(Boolean).map((c,i)=>({index:i+1,titulo:c.titulo,fragmento:c.fragmento}));
-        if(sel.length) shownCites=sel;        // sugerencias = las fichas que la IA realmente usó
-      }
-    }catch(e){ /* respaldo local */ }
-  } else if(AI_PROXY_URL && local.general && !local.email){
-    // Sin fuente institucional: respuesta humana e inteligente (sentido común), sin inventar normas.
-    try{
-      const res=await fetch(AI_PROXY_URL+(AI_PROXY_URL.includes("?")?"&":"?")+"resource=chat",
-        {method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({question:text,role:ROLE,context:[],history:convo.slice(-6)})});
-      const data=await res.json();
-      if(data&&data.reply) reply=data.reply;
-    }catch(e){ /* respaldo local */ }
+  // Recuperación CONSCIENTE DEL CONTEXTO: en un seguimiento ("¿y el plazo?", "y si…")
+  // sumamos el tema de los últimos turnos para traer las fichas correctas y que la
+  // continuación sea coherente. Saludos/agradecimientos (closed) y correos no usan IA.
+  if(AI_PROXY_URL && !local.email && !local.closed){
+    const cands=retrieve(chatRetrieveQuery(text),ROLE,8);   // candidatos (con contexto si es seguimiento)
+    if(cands.length){
+      try{
+        const res=await fetch(AI_PROXY_URL+(AI_PROXY_URL.includes("?")?"&":"?")+"resource=chat",
+          {method:"POST",headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({question:text,role:ROLE,context:cands.map(c=>({titulo:c.titulo,fragmento:c.fragmento})),history:convo.slice(-6)})});
+        const data=await res.json();
+        if(data&&data.reply) reply=data.reply;
+        if(data&&Array.isArray(data.used)&&data.used.length){
+          const sel=data.used.map(n=>cands[n-1]).filter(Boolean).map((c,i)=>({index:i+1,titulo:c.titulo,fragmento:c.fragmento}));
+          shownCites=sel;                      // fichas = las que la IA realmente usó
+        } else if(!local.docCites.length){
+          shownCites=cands.slice(0,2).map((c,i)=>({index:i+1,titulo:c.titulo,fragmento:c.fragmento}));
+        }
+      }catch(e){ /* respaldo local */ }
+    } else if(local.general){
+      // Sin fuente institucional: respuesta humana e inteligente (sentido común), sin inventar normas.
+      try{
+        const res=await fetch(AI_PROXY_URL+(AI_PROXY_URL.includes("?")?"&":"?")+"resource=chat",
+          {method:"POST",headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({question:text,role:ROLE,context:[],history:convo.slice(-6)})});
+        const data=await res.json();
+        if(data&&data.reply) reply=data.reply;
+      }catch(e){ /* respaldo local */ }
+    }
   }
   await minThink(_t0,1900);        // pausa deliberada: mostramos el proceso y priorizamos exactitud
   thinkingStop();add(reply,"bot",{docCites:shownCites,cards:local.cards,mail:local.mail});  // renderRich limpia y arma tablas
@@ -5048,15 +5074,24 @@ const JEFATURAS={
 };
 function renderJefatura(){
   const panel=document.getElementById("jefPanel");if(!panel)return;
-  const course=JEFATURAS[(CURRENT.email||"").toLowerCase()];
-  if(!course||!STAFF(ROLE)){panel.style.display="none";return;}
-  const label=(COURSES.find(c=>c.c===course)||{}).l||course;
-  document.getElementById("jefSub").textContent="Profesor/a jefe · "+label;
+  const dev=isDev(CURRENT.email);
+  const isJefe=!!JEFATURAS[(CURRENT.email||"").toLowerCase()];
+  if((!dev && !isJefe) || !STAFF(ROLE)){panel.style.display="none";return;}
+  const course=jefCourse();   // maestro: el curso elegido ; jefe: su curso fijo
+  // Selector de curso para el perfil maestro (puede entrar a cualquier jefatura)
+  const devWrap=document.getElementById("jefDevCourseWrap");
+  if(devWrap){ devWrap.style.display=dev?"":"none";
+    const ds=document.getElementById("jefDevCourse");
+    if(dev && ds){ if(!ds.dataset.filled){ ds.innerHTML='<option value="">Elige un curso…</option>'+COURSES.map(c=>'<option value="'+c.c+'">'+c.l+'</option>').join(""); ds.dataset.filled="1"; } ds.value=JEF_DEV_COURSE||""; }
+  }
+  const label=(COURSES.find(c=>c.c===course)||{}).l||course||"—";
+  document.getElementById("jefSub").textContent=dev?("Perfil maestro"+(course?(" · "+label):" · elige un curso")):("Profesor/a jefe · "+label);
   const sel=document.getElementById("jefStudent");const prev=sel.value;
-  const list=STUDENTS.filter(s=>s.course===course).sort((a,b)=>apellidoKey(a.name).localeCompare(apellidoKey(b.name),"es"));
+  const list=course?STUDENTS.filter(s=>s.course===course).sort((a,b)=>apellidoKey(a.name).localeCompare(apellidoKey(b.name),"es")):[];
   const esc=s=>s.replace(/</g,"&lt;").replace(/"/g,"&quot;");
   let ph;
   if(list.length) ph="Selecciona un estudiante…";
+  else if(dev && !course) ph="Primero elige un curso";
   else if(DIR_STATE==="error") ph="No se pudo cargar la nómina";
   else ph="Cargando nómina…";
   sel.innerHTML='<option value="">'+ph+'</option>'+list.map(s=>'<option value="'+esc(s.email)+'">'+esc(apellidoFirst(s.name))+'</option>').join("");
@@ -5074,8 +5109,18 @@ function renderJefatura(){
 }
 /* ============ JEFATURA · el profesor/a jefe edita su nómina y sube documentos ============
    Todo se guarda en el Worker (KV) y el directorio lo aplica para TODOS. */
-let JEF_COURSE="", JEF_DATA={added:[],removed:[],docs:[],canEdit:false};
-function jefCourse(){ return (JEFATURAS[(CURRENT.email||"").toLowerCase()]||"").toUpperCase(); }
+let JEF_COURSE="", JEF_DEV_COURSE="", JEF_DATA={added:[],removed:[],docs:[],canEdit:false};
+function jefCourse(){
+  if(isDev(CURRENT.email)) return (JEF_DEV_COURSE||"").toUpperCase();   // perfil maestro: cualquier curso
+  return (JEFATURAS[(CURRENT.email||"").toLowerCase()]||"").toUpperCase();
+}
+function jefDevCourseChanged(){
+  const ds=document.getElementById("jefDevCourse"); JEF_DEV_COURSE=ds?ds.value:"";
+  const s=document.getElementById("jefStudent"); if(s) s.value="";
+  const g=document.getElementById("jefGrid"); if(g) g.innerHTML="";   // limpia la ficha del estudiante anterior
+  CURRENT.prof=null;
+  renderJefatura();
+}
 async function jefApi(action,extra){
   const body=Object.assign({credential:AUTH_TOKEN,action,course:JEF_COURSE},extra||{});
   const res=await fetch(AI_PROXY_URL+"?resource=jefatura",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
@@ -5086,7 +5131,11 @@ async function jefApi(action,extra){
 function jefMsg(text,ok){ const m=document.getElementById("jefMsg"); if(!m)return; m.style.display=text?"":"none"; m.className="jef-msg "+(ok?"ok":"err"); m.textContent=text||""; }
 async function openJefEdit(){
   JEF_COURSE=jefCourse();
-  if(!JEF_COURSE){ aseToast("Jefatura","Sin curso de jefatura","No encontramos un curso asignado a tu cuenta.",7000); return; }
+  if(!JEF_COURSE){
+    if(isDev(CURRENT.email)) aseToast("Elige un curso","Primero elige el curso","Usa el selector «Curso (perfil maestro)» en el panel de Jefatura y vuelve a abrir Editar lista.",8000);
+    else aseToast("Jefatura","Sin curso de jefatura","No encontramos un curso asignado a tu cuenta.",7000);
+    return;
+  }
   if(!AUTH_TOKEN){ aseToast("Inicia sesión con Google","Para editar la lista","Entra con tu cuenta Google del colegio; con el acceso de respaldo no se puede guardar.",9000); return; }
   const label=(COURSES.find(c=>c.c===JEF_COURSE)||{}).l||JEF_COURSE;
   document.getElementById("jefEditTitle").textContent="Jefatura · "+label;
