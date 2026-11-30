@@ -5248,9 +5248,11 @@ function bulkTokMatch(tok, words){
   if(words.has(tok)) return true;
   for(const w of words){
     if(w.length<3) continue;
+    // Prefijo / truncamiento: "andr"→"andres", "alex"→"alexis", "stephania"→"stephanie".
+    if(tok.length>=4 && w.length>=4 && (w.startsWith(tok)||tok.startsWith(w))) return true;
     const dl=Math.abs(w.length-tok.length);
-    if(tok.length>=4 && dl<=1 && bulkLev(w,tok,1)<=1) return true;
-    if(tok.length>=7 && dl<=2 && w.slice(0,3)===tok.slice(0,3) && bulkLev(w,tok,2)<=2) return true;
+    if(tok.length>=4 && dl<=1 && bulkLev(w,tok,1)<=1) return true;                 // 1 letra distinta (tilde rota)
+    if(tok.length>=6 && dl<=2 && w.slice(0,3)===tok.slice(0,3) && bulkLev(w,tok,2)<=2) return true; // 2 letras (misma raíz)
   }
   return false;
 }
@@ -5264,9 +5266,10 @@ function bulkMatchPage(pageText, roster){
   const best=scored[0], second=scored[1];
   // Tolerante: con el nombre, basta con 2 tokens y ≥60% (una página = un estudiante,
   // así que el correcto es el de más coincidencias). La revisión manual queda de red.
-  if(!best || best.total<2 || best.found<2 || best.cov<0.6) return {student:null, conf:"none"};
-  const sure = best.found===best.total && (!second || second.found < best.found || second.cov <= best.cov-0.2);
-  return {student:best.s, conf: sure?"ok":"maybe", cov:best.cov};
+  if(!best || best.total<2 || best.found<2 || best.cov<0.5) return {student:null, conf:"none"};
+  // "Seguro" si reconoce el nombre completo, o varios tokens con clara holgura.
+  const okish = best.found===best.total || (best.found>=3 && best.found>(second?second.found:0));
+  return {student:best.s, conf: okish?"ok":"maybe", cov:best.cov};
 }
 function loadBulkLibs(cb){
   const setW=()=>{ try{ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; }catch(_){} };
