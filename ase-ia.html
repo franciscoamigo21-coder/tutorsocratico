@@ -1819,6 +1819,16 @@
           <button type="button" class="jef-add sm" onclick="jefUploadStudentDoc('paec')">Subir</button>
         </div>
       </div>
+      <div class="jef-sec">
+        <h4>📚 Carga masiva · Informe de notas del curso</h4>
+        <p class="jef-hint">Sube el <b>PDF del curso completo</b> (una página por estudiante). ASE-IA lo separa, empareja cada página con su estudiante por el <b>nombre</b> y tú <b>revisas antes de subir</b>. Cada alumno recibe <b>solo su página</b>. El archivo se procesa en tu navegador y va directo al servidor del colegio.</p>
+        <div class="jef-docrow">
+          <input id="jefBulkFile" type="file" accept=".pdf,application/pdf">
+          <button type="button" class="jef-add sm" onclick="jefBulkProcess()">Procesar y emparejar</button>
+        </div>
+        <div id="jefBulkStatus" class="jef-msg" style="display:none"></div>
+        <div id="jefBulkResult"></div>
+      </div>
       <div id="jefMsg" class="jef-msg" style="display:none"></div>
     </div>
     <div class="phfoot">🔒 Los cambios se guardan de forma segura y se reflejan para todo el colegio.</div>
@@ -5138,6 +5148,112 @@ async function jefUploadStudentDoc(kind){
     fi.value="";
     jefMsg("✓ "+(JEF_DOC_LABELS[kind]||"Documento")+" subido. Ya queda disponible en el perfil del estudiante y de su apoderado/a.",true);
   }catch(e){ jefMsg("No se pudo subir: "+(e.message||"error"),false); }
+}
+/* ===== CARGA MASIVA · separa el PDF del curso (1 página por estudiante) =====
+   Todo ocurre en el navegador: se lee el texto de cada página (pdf.js), se
+   empareja con la nómina por el nombre, el/la jefe revisa, y cada página se
+   extrae (pdf-lib) y se sube como el informe de ese estudiante. */
+let JEF_BULK={pdfBytes:null, matches:[]};
+function jefBulkStatus(text,isErr){ const m=document.getElementById("jefBulkStatus"); if(!m)return; m.style.display=text?"":"none"; m.className="jef-msg "+(isErr?"err":"ok"); m.textContent=text||""; }
+function jefBulkRoster(){ return STUDENTS.filter(s=>s.course===JEF_COURSE && s.email); }
+function bulkBytesToB64(bytes){ let bin=""; const ch=0x8000; for(let i=0;i<bytes.length;i+=ch){ bin+=String.fromCharCode.apply(null, bytes.subarray(i,i+ch)); } return btoa(bin); }
+function bulkNorm(s){ return (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9ñ ]/g," ").replace(/\s+/g," ").trim(); }
+function bulkNameTokens(name){ return bulkNorm(name).split(" ").filter(w=>w.length>=3); }
+function bulkMatchPage(pageText, roster){
+  const t=" "+bulkNorm(pageText)+" ";
+  const scored=roster.map(s=>{
+    const toks=bulkNameTokens(s.name);
+    let found=0; toks.forEach(w=>{ if(t.indexOf(" "+w+" ")>=0) found++; });
+    return {s, total:toks.length, found, cov: toks.length? found/toks.length : 0};
+  }).sort((a,b)=> b.cov-a.cov || b.found-a.found);
+  const best=scored[0], second=scored[1];
+  if(!best || best.total<2 || best.cov<0.75 || best.found<2) return {student:null, conf:"none"};
+  const sure = best.cov>=0.999 && (!second || second.cov <= best.cov-0.2 || second.found < best.found);
+  return {student:best.s, conf: sure?"ok":"maybe", cov:best.cov};
+}
+function loadBulkLibs(cb){
+  const setW=()=>{ try{ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; }catch(_){} };
+  if(window.pdfjsLib && window.PDFLib){ setW(); cb(); return; }
+  const srcs=[]; if(!window.pdfjsLib) srcs.push("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+  if(!window.PDFLib) srcs.push("https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js");
+  let left=srcs.length, failed=false;
+  srcs.forEach(src=>{ const s=document.createElement("script"); s.src=src; s.async=true;
+    s.onload=()=>{ if(--left===0 && !failed){ setW(); cb(); } };
+    s.onerror=()=>{ if(!failed){ failed=true; jefBulkStatus("No se pudieron cargar las librerías de PDF. Revisa tu conexión e intenta de nuevo.",true); } };
+    document.head.appendChild(s); });
+}
+async function jefBulkProcess(){
+  const fi=document.getElementById("jefBulkFile"); const f=fi&&fi.files&&fi.files[0];
+  const box=document.getElementById("jefBulkResult"); if(box) box.innerHTML="";
+  if(!f){ jefBulkStatus("Elige el PDF del curso completo.",true); return; }
+  if(!/\.pdf$/i.test(f.name) && f.type!=="application/pdf"){ jefBulkStatus("El archivo debe ser un PDF.",true); return; }
+  const roster=jefBulkRoster();
+  if(!roster.length){ jefBulkStatus("No encontré la nómina del curso (con correos). Revisa que la lista esté cargada.",true); return; }
+  jefBulkStatus("Cargando librerías de PDF…",false);
+  loadBulkLibs(async ()=>{
+    try{
+      jefBulkStatus("Leyendo el PDF…",false);
+      const buf=await f.arrayBuffer(); JEF_BULK.pdfBytes=new Uint8Array(buf);
+      const pdf=await pdfjsLib.getDocument({data:JEF_BULK.pdfBytes.slice()}).promise;
+      const matches=[];
+      for(let i=1;i<=pdf.numPages;i++){
+        jefBulkStatus("Analizando página "+i+" de "+pdf.numPages+"…",false);
+        const page=await pdf.getPage(i);
+        const tc=await page.getTextContent();
+        const text=tc.items.map(it=>it.str).join(" ");
+        const m=bulkMatchPage(text, roster);
+        matches.push({page:i, student:m.student||null, conf:m.conf});
+      }
+      const used={};
+      matches.forEach(m=>{ if(m.student){ const e=m.student.email; if(used[e]){ m.conf="dup"; } else used[e]=true; } });
+      JEF_BULK.matches=matches;
+      jefBulkStatus("",false);
+      jefBulkRender();
+    }catch(e){ jefBulkStatus("No se pudo procesar el PDF: "+(e.message||"error"),true); }
+  });
+}
+function jefBulkRender(){
+  const box=document.getElementById("jefBulkResult"); if(!box) return;
+  const roster=jefBulkRoster(); const esc=s=>(s||"").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+  const opts=(selEmail)=>'<option value="">— sin asignar —</option>'+roster.map(s=>'<option value="'+esc(s.email)+'"'+(s.email===selEmail?' selected':'')+'>'+esc(apellidoFirst(s.name))+'</option>').join("");
+  const chip=(c)=> c==="ok"?'<span style="color:#1aa64b;font-weight:800">✓ seguro</span>'
+    : c==="maybe"?'<span style="color:#c98a00;font-weight:800">⚠ revisar</span>'
+    : c==="dup"?'<span style="color:#d23b3b;font-weight:800">⧉ repetido</span>'
+    : '<span style="color:#d23b3b;font-weight:800">✖ sin asignar</span>';
+  const okCount=JEF_BULK.matches.filter(m=>m.student&&m.conf!=="dup").length;
+  let html='<div style="margin:12px 0 6px;font-weight:800;font-size:13px">Revisa el emparejado · '+okCount+' de '+JEF_BULK.matches.length+' páginas emparejadas. Corrige con los menús si algo no calza.</div>';
+  html+='<div style="max-height:280px;overflow:auto;border:1px solid var(--border);border-radius:11px">';
+  JEF_BULK.matches.forEach(m=>{
+    html+='<div class="jbrow" data-page="'+m.page+'" style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--border)">'
+      +'<span style="flex:0 0 46px;font-weight:800;font-size:12px;color:var(--muted)">Pág '+m.page+'</span>'
+      +'<select style="flex:1;min-width:120px;padding:6px 8px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:12.5px;background:var(--card);color:var(--text)">'+opts(m.student?m.student.email:"")+'</select>'
+      +'<span style="flex:0 0 86px;text-align:right;font-size:11.5px">'+chip(m.conf)+'</span>'
+      +'</div>';
+  });
+  html+='</div>';
+  html+='<button type="button" class="jef-add" style="margin-top:12px" onclick="jefBulkUpload()">Subir informes asignados</button>';
+  box.innerHTML=html;
+}
+async function jefBulkUpload(){
+  if(!JEF_BULK.pdfBytes){ jefBulkStatus("Primero procesa el PDF.",true); return; }
+  const rows=[].slice.call(document.querySelectorAll('#jefBulkResult .jbrow'));
+  const jobs=rows.map(r=>({page:parseInt(r.getAttribute('data-page'),10), email:(r.querySelector('select')||{}).value||""})).filter(j=>j.email);
+  if(!jobs.length){ jefBulkStatus("No hay informes asignados para subir.",true); return; }
+  const seen={}; for(const j of jobs){ if(seen[j.email]){ jefBulkStatus("Hay dos páginas asignadas al mismo estudiante. Corrige antes de subir.",true); return; } seen[j.email]=1; }
+  if(!confirm("Se subirán "+jobs.length+" informe(s) de notas, uno por estudiante. ¿Continuar?")) return;
+  let src; try{ src=await PDFLib.PDFDocument.load(JEF_BULK.pdfBytes); }catch(e){ jefBulkStatus("No se pudo abrir el PDF para separar: "+(e.message||"error"),true); return; }
+  let ok=0, fail=0;
+  for(let i=0;i<jobs.length;i++){
+    const j=jobs[i]; jefBulkStatus("Subiendo "+(i+1)+" de "+jobs.length+"…",false);
+    try{
+      const out=await PDFLib.PDFDocument.create();
+      const [pg]=await out.copyPages(src,[j.page-1]); out.addPage(pg);
+      const bytes=await out.save();
+      await jefApi("uploadStudentDoc",{studentEmail:j.email, kind:"notas", dataBase64:bulkBytesToB64(bytes)});
+      ok++; const row=document.querySelector('#jefBulkResult .jbrow[data-page="'+j.page+'"]'); if(row) row.style.opacity=".55";
+    }catch(e){ fail++; }
+  }
+  jefBulkStatus("✓ Listo: "+ok+" informe(s) de notas subido(s)"+(fail?(" · "+fail+" con error, revisa e intenta de nuevo"):"")+".", fail>0);
 }
 function jefStudentChanged(){
   const email=document.getElementById("jefStudent").value;
