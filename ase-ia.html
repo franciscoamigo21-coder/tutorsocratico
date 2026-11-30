@@ -4567,8 +4567,11 @@ function answerCorreoApoderado(q){
 function chatRetrieveQuery(text){
   try{
     const t=afNorm(text);
-    const isFollow = afTokens(text).length<3 ||
-      /^(\s*¿?\s*)(y|e|entonces|ademas|tambien|eso|esa|ese|esos|esas|aquello|entonce|y si|y el|y la|y los|y las|y que|y cual|y cuanto|y cuando|y como|y donde|por que|porque|lo anterior|y eso|y aquello|igual|ok|ya)\b/.test(t);
+    // Conservador: solo seguimientos SIN tema propio (0–1 palabra de contenido),
+    // o referencias puras ("y eso", "lo anterior"). Un mensaje con tema propio
+    // se busca tal cual (no se contamina con lo anterior).
+    const isFollow = afTokens(text).length<2 ||
+      /^(\s*¿?\s*)(y eso|y aquello|y ese|y esa|y esos|y esas|eso|aquello|lo anterior|entonces|y entonces|por que|porque|y por que)\b\??\s*$/.test(t);
     if(isFollow){
       const prev=[];
       for(let i=convo.length-1;i>=0 && prev.length<2;i--){ if(convo[i].role==="user") prev.unshift(convo[i].content); }
@@ -4619,7 +4622,10 @@ async function ask(text){
   // sumamos el tema de los últimos turnos para traer las fichas correctas y que la
   // continuación sea coherente. Saludos/agradecimientos (closed) y correos no usan IA.
   if(AI_PROXY_URL && !local.email && !local.closed){
-    const cands=retrieve(chatRetrieveQuery(text),ROLE,8);   // candidatos (con contexto si es seguimiento)
+    // Primero con el texto TAL CUAL (evita contaminar un tema nuevo con los
+    // anteriores). Solo si no encuentra nada, recién usa el contexto reciente.
+    let cands=retrieve(text,ROLE,8);
+    if(!cands.length){ const aug=chatRetrieveQuery(text); if(aug!==text) cands=retrieve(aug,ROLE,8); }
     if(cands.length){
       try{
         const res=await fetch(AI_PROXY_URL+(AI_PROXY_URL.includes("?")?"&":"?")+"resource=chat",
@@ -5332,19 +5338,26 @@ async function jefBulkUpload(){
   if(!jobs.length){ jefBulkStatus("No hay informes asignados para subir.",true); return; }
   const seen={}; for(const j of jobs){ if(seen[j.email]){ jefBulkStatus("Hay dos páginas asignadas al mismo estudiante. Corrige antes de subir.",true); return; } seen[j.email]=1; }
   if(!confirm("Se subirán "+jobs.length+" informe(s) de notas, uno por estudiante. ¿Continuar?")) return;
-  let src; try{ src=await PDFLib.PDFDocument.load(JEF_BULK.pdfBytes); }catch(e){ jefBulkStatus("No se pudo abrir el PDF para separar: "+(e.message||"error"),true); return; }
-  let ok=0, fail=0;
+  let src;
+  try{ src=await PDFLib.PDFDocument.load(JEF_BULK.pdfBytes,{ignoreEncryption:true}); }
+  catch(e){ jefBulkStatus("No se pudo abrir el PDF para separar: "+(e.message||"error"),true); return; }
+  let ok=0, fail=0, firstErr="", maxKB=0, consec=0;
   for(let i=0;i<jobs.length;i++){
     const j=jobs[i]; jefBulkStatus("Subiendo "+(i+1)+" de "+jobs.length+"…",false);
     try{
       const out=await PDFLib.PDFDocument.create();
       const [pg]=await out.copyPages(src,[j.page-1]); out.addPage(pg);
       const bytes=await out.save();
-      await jefApi("uploadStudentDoc",{studentEmail:j.email, kind:"notas", dataBase64:bulkBytesToB64(bytes)});
-      ok++; const row=document.querySelector('#jefBulkResult .jbrow[data-page="'+j.page+'"]'); if(row) row.style.opacity=".55";
-    }catch(e){ fail++; }
+      const b64=bulkBytesToB64(bytes); const kb=Math.round(b64.length/1024); if(kb>maxKB) maxKB=kb;
+      await jefApi("uploadStudentDoc",{studentEmail:j.email, kind:"notas", dataBase64:b64});
+      ok++; consec=0; const row=document.querySelector('#jefBulkResult .jbrow[data-page="'+j.page+'"]'); if(row) row.style.opacity=".55";
+    }catch(e){
+      fail++; consec++; if(!firstErr) firstErr=(e&&e.message)||"error";
+      // Si fallan los primeros seguidos, es un problema sistémico: cortamos y mostramos el motivo.
+      if(consec>=3 && ok===0){ jefBulkStatus("Se detuvo tras varios fallos. Motivo: "+firstErr+(maxKB?(" · tamaño por informe ~"+maxKB+" KB"):""),true); return; }
+    }
   }
-  jefBulkStatus("✓ Listo: "+ok+" informe(s) de notas subido(s)"+(fail?(" · "+fail+" con error, revisa e intenta de nuevo"):"")+".", fail>0);
+  jefBulkStatus((ok?"✓ ":"")+"Subidos: "+ok+" de "+jobs.length+(fail?(" · "+fail+" con error · Motivo: "+firstErr):"")+(maxKB?(" · tamaño máx ~"+maxKB+" KB"):""), fail>0);
 }
 function jefStudentChanged(){
   const email=document.getElementById("jefStudent").value;
