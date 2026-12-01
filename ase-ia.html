@@ -7192,8 +7192,27 @@ async function googleCallback(resp){
   if(!cred){gDom("No se pudo leer la respuesta de Google.",true);return;}
   gDom("Verificando tu cuenta…",false);
   const me=await apiPost("me",{credential:cred});   // el Worker VERIFICA el token
-  if(!me||me.__err||!me.role){gDom("No pudimos verificar tu cuenta. Intenta de nuevo.",true);return;}
+  if(!me||me.__err||!me.role){ gDom("No pudimos verificar tu cuenta. Intenta de nuevo.  "+authFailInfo(cred,me), true); return; }
   finishAuth(me, cred);
+}
+/* Diagnóstico visible en pantalla cuando el login falla: decodifica el token y
+   muestra por qué el Worker lo rechazó (aud, email_verified, exp) + su respuesta.
+   Sirve para resolver fallas de ingreso sin DevTools. */
+function authFailInfo(cred, me){
+  var parts=[];
+  try{
+    var b=String(cred).split(".")[1].replace(/-/g,"+").replace(/_/g,"/"); while(b.length%4)b+="=";
+    var p=JSON.parse(decodeURIComponent(escape(atob(b))));
+    var now=Math.floor(Date.now()/1000);
+    parts.push("aud:"+((p.aud===GOOGLE_CLIENT_ID)?"OK":"DISTINTO"));
+    parts.push("email_verified:"+p.email_verified);
+    parts.push("exp:"+((p.exp&&p.exp>now)?"vigente":"VENCIDO"));
+    parts.push("dom:"+String(p.email||"").split("@")[1]);
+  }catch(e){ parts.push("token:ilegible"); }
+  if(me&&me.__err) parts.push("HTTP:"+me.__err);
+  if(me&&me.error) parts.push("worker:"+me.error);
+  if(me&&me.__err==="net") parts.push("(red/CORS)");
+  return "[ "+parts.join(" · ")+" ]";
 }
 /* Entra a la app con el resultado verificado del Worker (lo usan tanto el login
    de Google como el re-ingreso rápido con el token recordado). */
