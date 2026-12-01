@@ -3206,23 +3206,43 @@ function workspaceSources(query,role){
   return out;
 }
 /* Respuesta extractiva coherente: prioriza las frases más pertinentes del mejor documento. */
+/* Limpia una frase cruda del reglamento para que lea natural: quita numeritos de
+   lista, viñetas y conectores iniciales ("Lo anterior,", "Además,"...) que la
+   hacen empezar a mitad de idea, y deja la primera letra en mayúscula. */
+function tidySentence(s){
+  s=(s||"")
+    .replace(/^\s*\d{1,3}[\.\)]?\s+/,"")      // "11 Para efectos..." / "3) ..."
+    .replace(/^[\-–—•·*\s]+/,"")     // viñetas/guiones iniciales
+    .replace(/^(Lo anterior|Por lo anterior|Con todo|Dicho esto|En consecuencia|Por ello|Por lo tanto|Por tanto|Además|Asimismo|Sin embargo|No obstante|También|De igual forma|De igual modo|Igualmente|Ello|Esto|Esta|Este|Dichas|Dicho|Dicha|Dichos)\b[\s,;:]*/i,"")
+    .replace(/\s{2,}/g," ")
+    .trim();
+  if(s) s=s.charAt(0).toUpperCase()+s.slice(1);
+  return s;
+}
 function compose(query,sources,hist){
+  const nq=normalize(query);
+  const defQ=/\b(que es|que son|que significa|definicion|a que se refiere|en que consiste)\b/.test(nq);
   const kw=new Set(qWords(query));
   const src=sources[0];                      // SOLO el mejor documento (no mezclar fuentes)
   const sents=(src.fragmento||"").split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(s=>s.length>8);
-  const ranked=sents.map(s=>{const w=normalize(s).split(" ");return {s,sc:w.reduce((a,x)=>a+(kw.has(x)?1:0),0)};})
-    .sort((a,b)=>b.sc-a.sc);
-  const relevantes=ranked.filter(r=>r.sc>0);
+  const scored=sents.map(s=>{
+    const t=tidySentence(s);
+    const words=normalize(t).split(" ");
+    let sc=words.reduce((a,x)=>a+(kw.has(x)?1:0),0);
+    // En preguntas de definición, privilegia la frase que realmente define el término.
+    if(defQ && /\b(se entender|se entiende|se define|consiste en|corresponde a|es aquella|es aquel|es el|es la|es un|es una|se refiere a)\b/.test(normalize(t))) sc+=2;
+    return {t,sc,len:t.length};
+  }).filter(r=>r.t && r.sc>0).sort((a,b)=>b.sc-a.sc || a.len-b.len);
   // Si ni la mejor frase del mejor documento comparte términos con la pregunta,
   // NO arriesgamos un volcado equivocado: respondemos honesto y derivamos.
-  if(!relevantes.length){
+  if(!scored.length){
     return "No tengo una norma específica del colegio sobre eso. Te recomiendo revisar el Reglamento Interno o consultarlo con tu profesor/a jefe o Convivencia Escolar. 🙂";
   }
-  // 1–2 frases pertinentes del mejor documento, y se recorta el largo excesivo.
-  let out=relevantes.slice(0,2).map(r=>r.s).join(" ");
+  // 1–2 frases pertinentes del mejor documento, ya limpias, y se recorta el exceso.
+  let out=scored.slice(0,2).map(r=>r.t).join(" ");
   if(out.length>420) out=out.slice(0,400).replace(/\s+\S*$/,"")+"…";
-  const intro=hist?"":"Según el reglamento del colegio: ";
-  return intro+out+" [1]";
+  if(!/[.!?…]$/.test(out)) out+=".";
+  return out;
 }
 
 /* Fecha corta legible: 2026-07-04 → "vie 4 jul". */
