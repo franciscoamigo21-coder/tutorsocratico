@@ -5140,12 +5140,17 @@ function touchSession(){   // refresca la marca de tiempo mientras la plataforma
   }catch(e){}
 }
 function clearSession(){ try{ localStorage.removeItem(SESSION_KEY); }catch(e){} }
-function restoreSession(){
+async function restoreSession(){
   try{
     const raw=localStorage.getItem(SESSION_KEY); if(!raw) return false;
     const s=JSON.parse(raw); if(!s||!s.role) return false;
     if(Date.now()-(s.savedAt||0) > SESSION_TTL){ clearSession(); return false; }  // venció la tolerancia
-    AUTH_TOKEN=s.token||""; CURRENT_PUPILS=s.pupils||[];
+    if(!s.token){ clearSession(); return false; }
+    // Re-verificar el token con el Worker ANTES de reabrir: nunca entramos con un
+    // token vencido (eso dejaba la sesión sin poder verificar ni cargar cursos).
+    const me=await apiPost("me",{credential:s.token});
+    if(!me||me.__err||!me.role){ clearSession(); return false; }   // token muerto -> login limpio
+    AUTH_TOKEN=s.token; CURRENT_PUPILS=s.pupils||[];
     enter(s.role,s.email,s.name,s.photo,s.prof||null);   // reabre la app en el mismo perfil
     return true;
   }catch(e){ return false; }
@@ -7435,13 +7440,15 @@ function hideSplash(delay){
 
 /* ====== Arranque: reabrir sesión (F5 / 30 min) o mostrar el login bonito ======
    Se ejecuta al final, con todo el DOM y las funciones ya definidas. */
-(function(){
+(async function(){
+  // ?reset=1 -> limpia cualquier sesión/perfil guardado (arranque 100% limpio)
+  try{ if(/[?&]reset=1\b/.test(location.search)){ localStorage.removeItem(SESSION_KEY); localStorage.removeItem(LAST_PROFILE_KEY); } }catch(_){}
   let restored=false;
-  try{ restored=restoreSession(); }catch(e){}
+  try{ restored=await restoreSession(); }catch(e){}
   if(restored){
-    const s=document.getElementById("splash"); if(s){ s.style.display="none"; } SPLASH_HID=true;   // ya hay sesión: entra directo con la mini-carga
+    const s=document.getElementById("splash"); if(s){ s.style.display="none"; } SPLASH_HID=true;   // ya hay sesión válida: entra directo
   }else{
-    try{ renderQuickLogin(); }catch(_){}  // botón rápido "Continuar como…" (re-ingreso directo)
+    try{ renderQuickLogin(); }catch(_){}  // botón rápido "Continuar como…"
     hideSplash(1250);                     // deja ver la animación de bienvenida y pasa al login
   }
 })();
