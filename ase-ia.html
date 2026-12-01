@@ -1880,6 +1880,53 @@ function applyPhase1Gate(){
 }
 (function(){ function _p(){ try{applyPhase1Gate();}catch(e){} } if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",_p); else _p(); })();
 
+/* ===== AUTO-DIAGNÓSTICO (solo si la URL trae ?diag=1) ========================
+   Muestra en pantalla qué responde el Worker desde el ORIGEN real (aseia.cl),
+   sin DevTools. Sirve para saber si el login falla por el Worker, el origen o
+   el token. No afecta en nada el funcionamiento normal de la app. */
+(function(){
+  try{
+    var q=(location.search+" "+location.hash);
+    if(!/diag/i.test(q)) return;
+    function run(){
+      var ov=document.createElement("div");
+      ov.style.cssText="position:fixed;inset:0;z-index:2147483647;background:#0b1830;color:#eaf1ff;font:14px/1.5 system-ui,Segoe UI,Arial;padding:20px;overflow:auto;-webkit-overflow-scrolling:touch";
+      ov.innerHTML='<h2 style="margin:0 0 10px;color:#6fd0ff">🔬 Diagnóstico ASE-IA</h2>'+
+        '<div style="opacity:.8;margin-bottom:12px">Origen: <b>'+location.origin+'</b><br>Worker: <b>'+(typeof AI_PROXY_URL!=="undefined"?AI_PROXY_URL:"(no definido)")+'</b><br>ClientID: <b>'+((typeof GOOGLE_CLIENT_ID!=="undefined"&&GOOGLE_CLIENT_ID)?GOOGLE_CLIENT_ID.slice(0,18)+"…":"(vacío)")+'</b></div>'+
+        '<div id="diagOut"></div>'+
+        '<button onclick="location.href=location.pathname" style="margin-top:16px;padding:10px 18px;border:0;border-radius:10px;background:#1b63e0;color:#fff;font-weight:700">Cerrar y volver</button>';
+      document.body.appendChild(ov);
+      var out=ov.querySelector("#diagOut");
+      function line(t,ok){ var d=document.createElement("div"); d.style.cssText="margin:8px 0;padding:10px 12px;border-radius:10px;background:"+(ok===true?"#113a24":ok===false?"#3a1414":"#14233f")+";white-space:pre-wrap;word-break:break-word;border:1px solid rgba(255,255,255,.08)"; d.textContent=t; out.appendChild(d); return d; }
+      var base=(typeof AI_PROXY_URL!=="undefined"&&AI_PROXY_URL)?AI_PROXY_URL:"";
+      if(!base){ line("❌ No hay AI_PROXY_URL definido en la página.",false); return; }
+      async function test(nombre,metodo,resource,bodyObj){
+        var sep=base.includes("?")?"&":"?";
+        var url=base+(resource?(sep+"resource="+resource):"");
+        var ld=line("⏳ "+nombre+" …");
+        try{
+          var opt={method:metodo};
+          if(metodo==="POST"){ opt.headers={"Content-Type":"application/json"}; opt.body=JSON.stringify(bodyObj||{}); }
+          var r=await fetch(url,opt);
+          var txt=await r.text();
+          ld.style.background=r.ok?"#113a24":"#3a1414";
+          ld.textContent=(r.ok?"✅ ":"⚠️ ")+nombre+"\nHTTP "+r.status+"\n"+txt.slice(0,500);
+        }catch(e){
+          ld.style.background="#3a1414";
+          ld.textContent="❌ "+nombre+"\nError de red/CORS: "+(e&&e.message?e.message:e);
+        }
+      }
+      (async function(){
+        await test("1) Worker vivo (GET)","GET","",null);
+        await test("2) Login con token de prueba (POST me)","POST","me",{credential:"__diag__"});
+        await test("3) Directorio con token de prueba (POST directory)","POST","directory",{credential:"__diag__"});
+        line("ℹ️ Lee los 3 resultados y envíaselos a tu asistente. Esto NO inicia sesión; solo prueba el Worker.");
+      })();
+    }
+    if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",run); else run();
+  }catch(e){}
+})();
+
 /* ============================================================================
  *  AUTENTICACIÓN CON GOOGLE (opcional)
  *  Deja "" para el modo demo: se muestra la pantalla "Iniciar sesión con Google"
