@@ -304,14 +304,12 @@
         ],
       },
       {
-        day: 2, date: "19 Ene", city: "Barcelona", title: "Gaudí, Ciutadella y vuelo a Roma",
-        transfer: { from: "Barcelona", to: "Roma", mode: "Vuelo directo", detail: "Vueling / Ryanair / ITA · ~1h45 · BCN → FCO/CIA (vuelo al anochecer)", icon: "Plane" },
-        map: { area: "Pg. de Gràcia → Ciutadella → Port Vell → Aeropuerto", points: [
+        day: 2, date: "19 Ene", city: "Barcelona", title: "Gaudí, Ciutadella y paseo en barco",
+        map: { area: "Pg. de Gràcia → Ciutadella → Port Vell", points: [
           { n: "Casa Batlló & La Pedrera", note: "Paseo de Gracia, a 2 cuadras una de otra", how: "Metro L2/L3/L4 estación Passeig de Gràcia; salida directa a la avenida." },
           { n: "Arco de Triunfo & Parc de la Ciutadella", note: "Arc de Triomf y el gran parque (Cascada Monumental dentro)", how: "Metro L1 hasta 'Arc de Triomf'; el parque está a 3 min a pie." },
           { n: "Plaza de Catalunya", note: "El corazón de la ciudad", how: "Metro L1/L3/L6/L7 'Catalunya'; conecta Pg. de Gràcia con Las Ramblas." },
           { n: "Tour en barco (Las Golondrinas)", note: "Paseo por el puerto", how: "Metro L3 'Drassanes'; el embarcadero está en el Port Vell, al pie de Las Ramblas." },
-          { n: "Aeropuerto El Prat", note: "Vuelo al anochecer a Roma", how: "Aerobús A1/A2 desde Pl. Catalunya (~35 min) o Metro L9 Sud." },
         ]},
         blocks: [
           { period: "Mañana", items: [
@@ -326,7 +324,8 @@
             { type: "Atracción", name: "Tour en barco por el puerto 🚤", desc: "Paseo en las Golondrinas por el Port Vell y la costa: Barcelona vista desde el mar." },
           ]},
           { period: "Noche", items: [
-            { type: "Transporte", name: "Vuelo BCN → Roma", desc: "Vuelo directo al anochecer (Vueling/Ryanair/ITA) a Fiumicino o Ciampino; traslado al centro con el Leonardo Express (€14, 32 min)." },
+            { type: "Atracción", name: "Atardecer en la Barceloneta", desc: "Tras el barco, paseo marítimo y atardecer frente al mar en la Barceloneta." },
+            { type: "Comida", name: "Cena junto al mar", desc: "Última cena en Barcelona: paella o tapas en el Port Vell / Barceloneta antes de dormir." },
           ]},
         ],
         food: [
@@ -342,8 +341,9 @@
         ],
       },
       {
-        day: 3, date: "20 Ene", city: "Roma", title: "La Roma Imperial",
-        map: { area: "Centro histórico de Roma", points: [
+        day: 3, date: "20 Ene", city: "Roma", title: "Vuelo a Roma y Roma Imperial",
+        transfer: { from: "Barcelona", to: "Roma", mode: "Vuelo directo", detail: "Vueling / Ryanair / ITA · ~1h45 · BCN → FCO/CIA · vuelo TEMPRANO (mañana del 20)", icon: "Plane" },
+        map: { area: "Llegada + Centro histórico de Roma", points: [
           { n: "Coliseo", note: "Punto de partida; arco de Constantino al lado", how: "Metro Línea B hasta la parada 'Colosseo': sales frente al monumento." },
           { n: "Panteón", note: "15 min del Coliseo", how: "A pie por Via dei Fori Imperiali y Via del Corso (~15 min), o bus 51/85/87." },
           { n: "Piazza Navona", note: "5 min del Panteón", how: "A pie, 5 min al oeste del Panteón por Via dei Sediari." },
@@ -351,13 +351,15 @@
         ]},
         blocks: [
           { period: "Mañana", items: [
-            { type: "Atracción", name: "Coliseo Romano", desc: "El anfiteatro icónico. Entrada combinada con Foro Romano y Palatino." },
+            { type: "Transporte", name: "Vuelo temprano BCN → Roma", desc: "Vuelo directo de la mañana (Vueling/Ryanair/ITA). Llegas a Fiumicino/Ciampino a media mañana." },
+            { type: "Transporte", name: "Traslado al centro", desc: "Leonardo Express (€14, 32 min) de FCO a Termini, o bus low-cost (€6); deja las maletas en el alojamiento." },
           ]},
           { period: "Mediodía", items: [
-            { type: "Atracción", name: "Panteón de Agripa", desc: "Templo romano perfectamente conservado con su óculo abierto al cielo." },
-            { type: "Comida", name: "Pausa pizza al taglio", desc: "Porción de pizza romana de pie, al estilo local." },
+            { type: "Atracción", name: "Coliseo Romano", desc: "Arrancas Roma por lo grande: Coliseo con entrada combinada (Foro Romano y Palatino). Reserva franja de primera hora de la tarde." },
+            { type: "Comida", name: "Pizza al taglio", desc: "Porción de pizza romana de pie, al estilo local, cerca de Monti." },
           ]},
           { period: "Tarde", items: [
+            { type: "Atracción", name: "Panteón de Agripa", desc: "Templo romano perfectamente conservado con su óculo abierto al cielo." },
             { type: "Atracción", name: "Piazza Navona", desc: "Plaza barroca con la Fontana dei Quattro Fiumi de Bernini." },
           ]},
           { period: "Noche", items: [
