@@ -272,23 +272,23 @@
     const ITINERARY = [
       {
         day: 1, date: "18 Ene", city: "Barcelona", title: "Llegada a Barcelona",
-        map: { area: "Eixample & Sagrada Família", points: [
-          { n: "Paseo de Gracia", note: "Casa Batlló y La Pedrera, a 2 cuadras una de otra", how: "Metro L2/L3/L4 estación Passeig de Gràcia; la salida da directo a la avenida." },
-          { n: "Sagrada Família", note: "A ~10 min del Paseo de Gracia", how: "Metro L2 o L5 hasta la parada Sagrada Família: sales justo frente a la basílica." },
-          { n: "Barrio Gótico", note: "Tapas nocturnas", how: "Metro L3 hasta Liceu o Drassanes; o 15 min a pie bajando por Pg. de Gràcia." },
+        map: { area: "Sagrada Família & Barrio Gótico", points: [
+          { n: "Sagrada Família", note: "Entrada ~14:00 (reserva con hora)", how: "Metro L2 o L5 hasta la parada Sagrada Família: sales justo frente a la basílica." },
+          { n: "Barrio Gótico", note: "Paseo al atardecer y tapas", how: "Metro L3 hasta Liceu o Drassanes; o baja a pie por Pg. de Gràcia hasta Plaça Catalunya." },
         ]},
         blocks: [
           { period: "Mañana", items: [
             { type: "Transporte", name: "Llegada y check-in", desc: "Aterriza en BCN-El Prat y toma el Aerobús (€7.25) o Metro L9 hasta el alojamiento." },
           ]},
           { period: "Mediodía", items: [
-            { type: "Atracción", name: "Paseo de Gracia", desc: "Casa Batlló (Gaudí) y La Pedrera (Casa Milà), las dos joyas modernistas de la avenida." },
+            { type: "Comida", name: "Almuerzo de bienvenida", desc: "Primer almuerzo de tapas por El Born / Gótico (ver recomendaciones abajo)." },
           ]},
           { period: "Tarde", items: [
-            { type: "Atracción", name: "Sagrada Família", desc: "La basílica inacabada de Gaudí. Reserva con horario fijo para evitar filas." },
+            { type: "Atracción", name: "Sagrada Família (14:00)", desc: "La basílica inacabada de Gaudí. Entra ~2 de la tarde; reserva con horario fijo para evitar filas." },
           ]},
           { period: "Noche", items: [
-            { type: "Comida", name: "Cena de tapas", desc: "Ruta de tapas por el Barrio Gótico / El Born para estrenar el viaje." },
+            { type: "Atracción", name: "Barrio Gótico al atardecer", desc: "Pasea la Catedral, Plaça Reial y las callejuelas medievales en la tardecita." },
+            { type: "Comida", name: "Cena de tapas", desc: "Ruta de tapas por el Gótico / El Born para cerrar el primer día." },
           ]},
         ],
         food: [
@@ -296,42 +296,49 @@
           { n: "Bar del Pla", d: "Tapas modernas cerca del Museo Picasso.", p: "€20–30 p/p" },
         ],
         shopping: [
-          { n: "Paseo de Gracia", d: "Flagship stores y diseño; ideal para mirar escaparates." },
+          { n: "El Born", d: "Boutiques de diseño y artesanía en las callejuelas junto al Museo Picasso." },
           { n: "Qué comprar", d: "Turrón, aceite de oliva, abanicos pintados a mano." },
         ],
         cerca: [
-          { n: "Cascada Monumental de la Ciutadella", d: "Visita fija y gratis: cascada monumental en la que colaboró un joven Gaudí, dentro del parque más bonito de la ciudad.", free: true },
+          { n: "Basílica de Santa María del Mar", d: "La 'Catedral del Mar' en El Born: gótico catalán puro y gratis fuera del horario de culto.", free: true },
         ],
       },
       {
-        day: 2, date: "19 Ene", city: "Barcelona", title: "Güell, Gótico y vuelo a Roma",
-        transfer: { from: "Barcelona", to: "Roma", mode: "Vuelo directo", detail: "Vueling / Ryanair / ITA · ~1h45 · BCN → FCO/CIA", icon: "Plane" },
-        map: { area: "Gràcia → Ciutat Vella → Aeropuerto", points: [
-          { n: "Park Güell", note: "Zona Monumental con reserva; mosaicos de Gaudí", how: "Metro L3 hasta Lesseps o Vallcarca + 10 min cuesta arriba, o bus 116 hasta la entrada." },
-          { n: "Barrio Gótico", note: "Catedral y Plaça Reial", how: "Metro L3 dirección centro hasta Liceu (bajada directa desde Lesseps)." },
-          { n: "Aeropuerto El Prat", note: "Para el vuelo a Roma", how: "Aerobús A1/A2 desde Pl. Catalunya (~35 min) o Metro L9 Sud hasta el aeropuerto." },
+        day: 2, date: "19 Ene", city: "Barcelona", title: "Gaudí, Ciutadella y vuelo a Roma",
+        transfer: { from: "Barcelona", to: "Roma", mode: "Vuelo directo", detail: "Vueling / Ryanair / ITA · ~1h45 · BCN → FCO/CIA (vuelo al anochecer)", icon: "Plane" },
+        map: { area: "Pg. de Gràcia → Ciutadella → Port Vell → Aeropuerto", points: [
+          { n: "Casa Batlló & La Pedrera", note: "Paseo de Gracia, a 2 cuadras una de otra", how: "Metro L2/L3/L4 estación Passeig de Gràcia; salida directa a la avenida." },
+          { n: "Arco de Triunfo & Parc de la Ciutadella", note: "Arc de Triomf y el gran parque (Cascada Monumental dentro)", how: "Metro L1 hasta 'Arc de Triomf'; el parque está a 3 min a pie." },
+          { n: "Plaza de Catalunya", note: "El corazón de la ciudad", how: "Metro L1/L3/L6/L7 'Catalunya'; conecta Pg. de Gràcia con Las Ramblas." },
+          { n: "Tour en barco (Las Golondrinas)", note: "Paseo por el puerto", how: "Metro L3 'Drassanes'; el embarcadero está en el Port Vell, al pie de Las Ramblas." },
+          { n: "Aeropuerto El Prat", note: "Vuelo al anochecer a Roma", how: "Aerobús A1/A2 desde Pl. Catalunya (~35 min) o Metro L9 Sud." },
         ]},
         blocks: [
           { period: "Mañana", items: [
-            { type: "Atracción", name: "Park Güell", desc: "Jardines y arquitectura de Gaudí con vistas a la ciudad. Reserva la Zona Monumental." },
+            { type: "Atracción", name: "Casa Batlló y La Pedrera", desc: "Salida temprana a las dos joyas modernistas de Gaudí en el Paseo de Gracia (reserva online para evitar fila)." },
           ]},
           { period: "Mediodía", items: [
-            { type: "Atracción", name: "Barrio Gótico", desc: "Catedral de Barcelona, Plaça Reial y callejuelas medievales." },
-            { type: "Comida", name: "Almuerzo rápido", desc: "Menú del día en una bodega del Gótico antes de ir al aeropuerto." },
+            { type: "Atracción", name: "Arco de Triunfo y Parc de la Ciutadella", desc: "El Arc de Triomf y el parque más bonito de la ciudad, con la Cascada Monumental (gratis)." },
+            { type: "Atracción", name: "Plaza de Catalunya", desc: "El centro neurálgico de Barcelona, entre el Eixample y Ciutat Vella." },
+            { type: "Comida", name: "Almuerzo", desc: "Menú del día antes del tour en barco (ver recomendaciones abajo)." },
           ]},
           { period: "Tarde", items: [
-            { type: "Transporte", name: "Vuelo BCN → Roma", desc: "Vuelo directo (Vueling/Ryanair/ITA). Llega a Fiumicino o Ciampino." },
+            { type: "Atracción", name: "Tour en barco por el puerto 🚤", desc: "Paseo en las Golondrinas por el Port Vell y la costa: Barcelona vista desde el mar." },
           ]},
           { period: "Noche", items: [
-            { type: "Transporte", name: "Traslado al centro de Roma", desc: "Leonardo Express (€14, 32 min) de FCO a Termini, o bus low-cost (€6)." },
+            { type: "Transporte", name: "Vuelo BCN → Roma", desc: "Vuelo directo al anochecer (Vueling/Ryanair/ITA) a Fiumicino o Ciampino; traslado al centro con el Leonardo Express (€14, 32 min)." },
           ]},
         ],
         food: [
-          { n: "La Pubilla (Gràcia)", d: "Cocina catalana de mercado cerca del Park Güell.", p: "€25–35 p/p" },
+          { n: "El Nacional (Pg. de Gràcia)", d: "Elegante mercado gastronómico multiespacio, perfecto para el mediodía.", p: "€20–35 p/p" },
+          { n: "La Pubilla (Gràcia)", d: "Cocina catalana de mercado.", p: "€25–35 p/p" },
         ],
         shopping: [
-          { n: "Mercat de la Boqueria", d: "Frutas, jamón y zumos; compra snacks para el vuelo." },
+          { n: "Portal de l'Àngel (Pl. Catalunya)", d: "La gran calle comercial peatonal de Barcelona." },
           { n: "Qué comprar", d: "Chocolate, embutidos envasados, cerámica catalana." },
+        ],
+        cerca: [
+          { n: "Tour en barco Las Golondrinas", d: "El clásico paseo en barco del puerto de Barcelona (unos 40 min). Compra el ticket en el embarcadero o en su web.", price: "~€9–16" },
         ],
       },
       {
