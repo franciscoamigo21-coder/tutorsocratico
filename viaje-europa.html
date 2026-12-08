@@ -200,8 +200,8 @@
       // Portada por día (lugar principal de la jornada)
       day: {
         1:  U("1583422409516-2895a77efded"), 2:  U("1551634979-2b11f8c946fe"),
-        3:  U("1552832230-c0197dd311b5"),    4:  U("1531572753322-ad063cecc140"),
-        5:  U("1531425300797-d5dc8b021c84"), 6:  U("1525874684015-58379d421a52"),
+        3:  U("1552832230-c0197dd311b5"),    4:  U("1531425300797-d5dc8b021c84"),
+        5:  U("1531572753322-ad063cecc140"), 6:  U("1525874684015-58379d421a52"),
         7:  U("1552832230-c0197dd311b5"),    8:  U("1502602898657-3e91760cbb34"),
         9:  U("1550340499-a6c60fc8287c"),    10: U("1513635269975-59663e0ac1ad"),
         11: U("1486299267070-83823f5448dd"), 12: U("1505761671935-60b3a7427bad"),
@@ -384,7 +384,45 @@
         ],
       },
       {
-        day: 4, date: "21 Ene", city: "Roma", title: "Ciudad del Vaticano",
+        day: 4, date: "21 Ene", city: "Roma", title: "Trastevere bohemio",
+        map: { area: "Trastevere", points: [
+          { n: "Villa Farnesina", note: "Frescos de Rafael", how: "Tranvía 8 desde Piazza Venezia hasta 'Belli' + 5 min a pie al lungotevere." },
+          { n: "Santa Maria in Trastevere", note: "Mosaicos dorados medievales", how: "5 min a pie hacia el interior del barrio desde Villa Farnesina." },
+          { n: "Piazza di Santa Maria", note: "Corazón social del barrio", how: "La plaza está frente a la basílica, en pleno corazón de Trastevere." },
+        ]},
+        blocks: [
+          { period: "Mañana", items: [
+            { type: "Atracción", name: "Villa Farnesina", desc: "Arranca el día con calma: villa renacentista con frescos de Rafael, incluida la Galatea." },
+          ]},
+          { period: "Mediodía", items: [
+            { type: "Atracción", name: "Barrio de Trastevere", desc: "Callejones empedrados, hiedra y la Roma más auténtica y bohemia, sin prisas." },
+            { type: "Comida", name: "Almuerzo en trattoria", desc: "Saltimbocca o supplì en una trattoria de barrio." },
+          ]},
+          { period: "Tarde", items: [
+            { type: "Atracción", name: "Basílica de Santa Maria in Trastevere", desc: "Una de las iglesias más antiguas de Roma, con mosaicos dorados." },
+          ]},
+          { period: "Noche", items: [
+            { type: "Comida", name: "Cena + ambiente", desc: "Trastevere se enciende de noche: música y terrazas en Piazza di Santa Maria." },
+          ]},
+        ],
+        food: [
+          { n: "Carlo Menta", addr: "Trastevere", d: "Enorme y baratísimo, clásico de Trastevere.", p: "€5–12" },
+          { n: "Pastevere", addr: "Trastevere", d: "Pasta fresca en cono, en pleno barrio.", p: "€8–13" },
+          { n: "Suppizza / I Supplì", d: "Supplì (croquetas de arroz) para llevar.", p: "€2–4" },
+        ],
+        shopping: [
+          { n: "Mercatino di Trastevere", d: "Artesanía y vintage en puestos de barrio." },
+          { n: "Qué comprar", d: "Cuadernos de cuero, jabones artesanales, limoncello." },
+        ],
+        cerca: [
+          { n: "Mirador de Gianicolo (Janiculum Hill)", d: "La mejor panorámica de Roma sobre las cúpulas, justo encima de Trastevere.", free: true },
+          { n: "Giardino degli Aranci", d: "El jardín de los naranjos en el Aventino, con vista al Tíber y a San Pedro.", free: true },
+          { n: "La Cerradura de Aventino", d: "El secreto mejor guardado de Roma: asómate al ojo de la cerradura de la Orden de Malta y verás la cúpula de San Pedro perfectamente enmarcada por un seto. ¡Mágico!", free: true },
+          { n: "Barrio Testaccio", d: "Cruzando el río: el barrio más auténtico y popular para comer cocina romana de verdad." },
+        ],
+      },
+      {
+        day: 5, date: "22 Ene", city: "Roma", title: "Ciudad del Vaticano",
         map: { area: "Vaticano y Borgo", points: [
           { n: "Museos Vaticanos", note: "Incluye la Capilla Sixtina; reserva imprescindible", how: "Metro Línea A hasta 'Ottaviano-S.Pietro' + 10 min a pie hasta la entrada." },
           { n: "Basílica de San Pedro", note: "Sube a la cúpula", how: "5 min a pie desde los Museos, bordeando la muralla vaticana hasta la plaza." },
@@ -412,44 +450,6 @@
         shopping: [
           { n: "Via Cola di Rienzo", d: "Calle comercial de Prati, menos turística que Via del Corso." },
           { n: "Qué comprar", d: "Rosarios, estampas y recuerdos religiosos oficiales." },
-        ],
-      },
-      {
-        day: 5, date: "22 Ene", city: "Roma", title: "Trastevere bohemio",
-        map: { area: "Trastevere", points: [
-          { n: "Villa Farnesina", note: "Frescos de Rafael", how: "Tranvía 8 desde Piazza Venezia hasta 'Belli' + 5 min a pie al lungotevere." },
-          { n: "Santa Maria in Trastevere", note: "Mosaicos dorados medievales", how: "5 min a pie hacia el interior del barrio desde Villa Farnesina." },
-          { n: "Piazza di Santa Maria", note: "Corazón social del barrio", how: "La plaza está frente a la basílica, en pleno corazón de Trastevere." },
-        ]},
-        blocks: [
-          { period: "Mañana", items: [
-            { type: "Atracción", name: "Villa Farnesina", desc: "Villa renacentista con frescos de Rafael, incluida la Galatea." },
-          ]},
-          { period: "Mediodía", items: [
-            { type: "Atracción", name: "Barrio de Trastevere", desc: "Callejones empedrados, hiedra y la Roma más auténtica y bohemia." },
-            { type: "Comida", name: "Almuerzo en trattoria", desc: "Saltimbocca o supplì en una trattoria de barrio." },
-          ]},
-          { period: "Tarde", items: [
-            { type: "Atracción", name: "Basílica de Santa Maria in Trastevere", desc: "Una de las iglesias más antiguas de Roma, con mosaicos dorados." },
-          ]},
-          { period: "Noche", items: [
-            { type: "Comida", name: "Cena + ambiente", desc: "Trastevere se enciende de noche: música y terrazas en Piazza di Santa Maria." },
-          ]},
-        ],
-        food: [
-          { n: "Carlo Menta", addr: "Trastevere", d: "Enorme y baratísimo, clásico de Trastevere.", p: "€5–12" },
-          { n: "Pastevere", addr: "Trastevere", d: "Pasta fresca en cono, en pleno barrio.", p: "€8–13" },
-          { n: "Suppizza / I Supplì", d: "Supplì (croquetas de arroz) para llevar.", p: "€2–4" },
-        ],
-        shopping: [
-          { n: "Mercatino di Trastevere", d: "Artesanía y vintage en puestos de barrio." },
-          { n: "Qué comprar", d: "Cuadernos de cuero, jabones artesanales, limoncello." },
-        ],
-        cerca: [
-          { n: "Mirador de Gianicolo (Janiculum Hill)", d: "La mejor panorámica de Roma sobre las cúpulas, justo encima de Trastevere.", free: true },
-          { n: "Giardino degli Aranci", d: "El jardín de los naranjos en el Aventino, con vista al Tíber y a San Pedro.", free: true },
-          { n: "La Cerradura de Aventino", d: "El secreto mejor guardado de Roma: asómate al ojo de la cerradura de la Orden de Malta y verás la cúpula de San Pedro perfectamente enmarcada por un seto. ¡Mágico!", free: true },
-          { n: "Barrio Testaccio", d: "Cruzando el río: el barrio más auténtico y popular para comer cocina romana de verdad." },
         ],
       },
       {
