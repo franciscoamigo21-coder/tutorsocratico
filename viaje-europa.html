@@ -487,31 +487,32 @@
         ],
       },
       {
-        day: 7, date: "24 Ene", city: "Roma", title: "Testaccio y vuelo a París",
-        transfer: { from: "Roma", to: "París", mode: "Vuelo directo", detail: "easyJet / Vueling / Air France · ~2h10 · FCO → CDG/ORY", icon: "Plane" },
-        map: { area: "Testaccio / Aventino → Aeropuerto", points: [
+        day: 7, date: "24 Ene", city: "Roma", title: "Última mañana en Roma y vuelo a París",
+        transfer: { from: "Roma", to: "París", mode: "Vuelo directo", detail: "easyJet / Vueling / Air France · ~2h10 · FCO → CDG/ORY · vuelo al MEDIODÍA, llegada por la tarde", icon: "Plane" },
+        map: { area: "Testaccio / Aventino → Aeropuerto → París", points: [
           { n: "Barrio Testaccio", note: "El barrio más auténtico de Roma", how: "Metro Línea B hasta 'Piramide' + 5 min a pie al mercado de Testaccio." },
           { n: "Giardino degli Aranci", note: "Mirador con naranjos", how: "Sube desde 'Circo Massimo' (Metro B) por el Aventino, ~10 min a pie." },
-          { n: "Aeropuerto de Roma", note: "Para el vuelo a París", how: "Leonardo Express desde Termini a Fiumicino (32 min), o bus a Ciampino." },
+          { n: "Aeropuerto de Roma", note: "Vuelo del mediodía a París", how: "Leonardo Express desde Termini a Fiumicino (32 min); llega 2 h antes." },
         ]},
         blocks: [
           { period: "Mañana", items: [
-            { type: "Atracción", name: "Mercado de Testaccio", desc: "Mañana relajada por el barrio más auténtico: mercado, cocina romana y ambiente local." },
-            { type: "Atracción", name: "La Cerradura de Aventino", desc: "Asómate al ojo de la cerradura de la Orden de Malta: verás la cúpula de San Pedro enmarcada por un seto. Mágico y gratis." },
+            { type: "Atracción", name: "Última mañana en Testaccio", desc: "Mercado de Testaccio y la Cerradura de Aventino para despedirte de Roma; luego check-out con las maletas." },
           ]},
           { period: "Mediodía", items: [
-            { type: "Comida", name: "Último almuerzo romano", desc: "Pasta o pizza al taglio antes de despedirte de la ciudad eterna." },
+            { type: "Transporte", name: "Vuelo Roma → París (mediodía)", desc: "Traslado al aeropuerto (Leonardo Express a FCO) y vuelo directo del mediodía (easyJet/Vueling/Air France)." },
           ]},
           { period: "Tarde", items: [
-            { type: "Transporte", name: "Vuelo Roma → París", desc: "Vuelo directo (easyJet/Vueling/Air France) a CDG u Orly." },
+            { type: "Transporte", name: "Llegada a París", desc: "RER B (CDG) u Orlybus hasta el centro; check-in y deja las maletas." },
+            { type: "Atracción", name: "Primer paseo por París", desc: "Estrena la ciudad con calma: tu barrio y las orillas del Sena al atardecer. 🌆" },
           ]},
           { period: "Noche", items: [
-            { type: "Transporte", name: "Llegada a París", desc: "RER B (CDG) o Orlybus hasta el centro; check-in y descanso." },
+            { type: "Comida", name: "Primera cena parisina", desc: "Bistró de bienvenida: croque-monsieur, steak frites o una crêpe para estrenar Francia. 🥐" },
           ]},
         ],
         food: [
-          { n: "Mercato di Testaccio", addr: "Testaccio", d: "Puestos de comida romana callejera dentro del mercado.", p: "€6–12" },
-          { n: "Pizzeria Da Remo", addr: "Testaccio", d: "Pizza romana finísima, un clásico del barrio.", p: "€8–14" },
+          { n: "Mercato di Testaccio", addr: "Testaccio, Roma", d: "Puestos de comida romana callejera: último almuerzo antes del vuelo.", p: "€6–12" },
+          { n: "Pizzeria Da Remo", addr: "Testaccio, Roma", d: "Pizza romana finísima, un clásico del barrio.", p: "€8–14" },
+          { n: "Bouillon Chartier (París)", addr: "París", d: "Brasserie histórica y económica para la primera cena parisina.", p: "€15–25 p/p" },
         ],
         shopping: [
           { n: "Mercato di Testaccio", d: "Ropa, cuero y comida a precios de barrio (no turístico)." },
