@@ -272,8 +272,10 @@
     const ITINERARY = [
       {
         day: 1, date: "18 Ene", city: "Barcelona", title: "Llegada a Barcelona",
-        map: { area: "Sagrada Família & Barrio Gótico", points: [
+        map: { area: "Boqueria · Sagrada Família · Barrio Gótico", points: [
+          { n: "Mercat de la Boqueria", note: "El mercado tradicional de Las Ramblas", how: "Metro L3 'Liceu': el mercado está justo en Las Ramblas, a pasos de la salida." },
           { n: "Sagrada Família", note: "Entrada ~14:00 (reserva con hora)", how: "Metro L2 o L5 hasta la parada Sagrada Família: sales justo frente a la basílica." },
+          { n: "Catedral de Barcelona", note: "Catedral gótica del Barrio Gótico", how: "Metro L4 'Jaume I' o L3 'Liceu' + 5 min a pie hasta la Plaça de la Seu." },
           { n: "Barrio Gótico", note: "Paseo al atardecer y tapas", how: "Metro L3 hasta Liceu o Drassanes; o baja a pie por Pg. de Gràcia hasta Plaça Catalunya." },
         ]},
         blocks: [
@@ -281,13 +283,14 @@
             { type: "Transporte", name: "Llegada y check-in", desc: "Aterriza en BCN-El Prat y toma el Aerobús (€7.25) o Metro L9 hasta el alojamiento." },
           ]},
           { period: "Mediodía", items: [
-            { type: "Comida", name: "Almuerzo de bienvenida", desc: "Primer almuerzo de tapas por El Born / Gótico (ver recomendaciones abajo)." },
+            { type: "Comida", name: "Almuerzo en el Mercat de la Boqueria", desc: "El mercado tradicional de Barcelona (Las Ramblas): zumos, jamón, pescado fresco y puestos para almorzar de pie." },
           ]},
           { period: "Tarde", items: [
             { type: "Atracción", name: "Sagrada Família (14:00)", desc: "La basílica inacabada de Gaudí. Entra ~2 de la tarde; reserva con horario fijo para evitar filas." },
           ]},
           { period: "Noche", items: [
-            { type: "Atracción", name: "Barrio Gótico al atardecer", desc: "Pasea la Catedral, Plaça Reial y las callejuelas medievales en la tardecita." },
+            { type: "Atracción", name: "Catedral de Barcelona", desc: "La catedral gótica de la Santa Cruz y Santa Eulalia, en pleno Barrio Gótico (claustro con las ocas)." },
+            { type: "Atracción", name: "Barrio Gótico al atardecer", desc: "Pasea Plaça Reial y las callejuelas medievales en la tardecita." },
             { type: "Comida", name: "Cena de tapas", desc: "Ruta de tapas por el Gótico / El Born para cerrar el primer día." },
           ]},
         ],
