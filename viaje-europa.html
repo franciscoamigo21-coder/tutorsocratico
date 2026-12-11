@@ -271,12 +271,11 @@
     /* ------------------------------------------------------------------ */
     const ITINERARY = [
       {
-        day: 1, date: "18 Ene", city: "Barcelona", title: "Llegada a Barcelona",
-        map: { area: "Boqueria · Sagrada Família · Barrio Gótico", points: [
-          { n: "Mercat de la Boqueria", note: "El mercado tradicional de Las Ramblas", how: "Metro L3 'Liceu': el mercado está justo en Las Ramblas, a pasos de la salida." },
+        day: 1, date: "18 Ene", city: "Barcelona", title: "Llegada piola: Sagrada y Diagonal",
+        map: { area: "Sagrada Família & Avinguda Diagonal", points: [
           { n: "Sagrada Família", note: "Entrada ~14:00 (reserva con hora)", how: "Metro L2 o L5 hasta la parada Sagrada Família: sales justo frente a la basílica." },
-          { n: "Catedral de Barcelona", note: "Catedral gótica del Barrio Gótico", how: "Metro L4 'Jaume I' o L3 'Liceu' + 5 min a pie hasta la Plaça de la Seu." },
-          { n: "Barrio Gótico", note: "Paseo al atardecer y tapas", how: "Metro L3 hasta Liceu o Drassanes; o baja a pie por Pg. de Gràcia hasta Plaça Catalunya." },
+          { n: "Avinguda Diagonal", note: "Paseo tranquilo por la gran avenida", how: "La Diagonal pasa a pocas cuadras de la Sagrada; camínala con calma hacia el centro." },
+          { n: "Església de Santa Anna", note: "Capilla románica escondida en el centro", how: "Metro 'Catalunya' + 3 min a pie; entrada por un pasaje junto a Portal de l'Àngel." },
         ]},
         blocks: [
           { period: "Mañana", items: [
@@ -284,43 +283,47 @@
             { type: "Comida", name: "Desayuno", desc: "Arranca con energía: 365.Obrador (croissants y bollería catalana) o Buenas Migas (focaccia y café)." },
           ]},
           { period: "Mediodía", items: [
-            { type: "Comida", name: "Almuerzo en el Mercat de la Boqueria", desc: "El mercado tradicional de Barcelona (Las Ramblas): zumos, jamón, pescado fresco y puestos para almorzar de pie." },
+            { type: "Comida", name: "Almuerzo de bienvenida", desc: "Algo tranquilo para recuperar del viaje antes de arrancar suave." },
           ]},
           { period: "Tarde", items: [
             { type: "Atracción", name: "Sagrada Família (14:00)", desc: "La basílica inacabada de Gaudí. Entra ~2 de la tarde; reserva con horario fijo para evitar filas." },
+            { type: "Atracción", name: "Paseo por la Avinguda Diagonal", desc: "Caminata relajada por la gran avenida hacia una zona más céntrica, sin prisas." },
           ]},
           { period: "Noche", items: [
-            { type: "Atracción", name: "Catedral de Barcelona", desc: "La catedral gótica de la Santa Cruz y Santa Eulalia, en pleno Barrio Gótico (claustro con las ocas)." },
-            { type: "Atracción", name: "Barrio Gótico al atardecer", desc: "Pasea Plaça Reial y las callejuelas medievales en la tardecita." },
-            { type: "Comida", name: "Cena de tapas", desc: "Ruta de tapas por el Gótico / El Born para cerrar el primer día." },
+            { type: "Atracción", name: "Església de Santa Anna", desc: "Pequeña iglesia románica escondida en pleno centro, con un claustro silencioso: un rincón piola para cerrar el día." },
+            { type: "Comida", name: "Cena de la primera noche", desc: "Cena tranquila en Els Quatre Gats, el histórico café-restaurante (el favorito del joven Picasso). 🍷" },
           ]},
         ],
         food: [
           { n: "365.Obrador", d: "Desayuno: obrador-panadería con croissants y bollería catalana (varias sucursales en el centro).", p: "€4–8" },
           { n: "Buenas Migas", d: "Desayuno: focaccia, café y dulces, rico y económico (varias sucursales).", p: "€5–9" },
           { n: "TKO Takos", d: "Para comer casual: tacos mexicanos con buena pinta.", p: "€8–14" },
-          { n: "El Xampanyet (El Born)", d: "Bar de tapas clásico y cava. Anchoas y conservas legendarias.", p: "€18–25 p/p" },
-          { n: "Bar del Pla", d: "Tapas modernas cerca del Museo Picasso.", p: "€20–30 p/p" },
+          { n: "Els Quatre Gats", addr: "Carrer de Montsió, 3", d: "Cena de la primera noche: café-restaurante histórico y bohemio en el centro.", p: "€25–40 p/p" },
+          { n: "El Xampanyet (El Born)", d: "Tapas clásicas y cava si prefieres algo más informal.", p: "€18–25 p/p" },
         ],
         shopping: [
-          { n: "El Born", d: "Boutiques de diseño y artesanía en las callejuelas junto al Museo Picasso." },
+          { n: "Passeig de Gràcia / Avinguda Diagonal", d: "Avenidas elegantes con tiendas de diseño (ideal para mirar escaparates sin prisa)." },
           { n: "Qué comprar", d: "Turrón, aceite de oliva, abanicos pintados a mano." },
         ],
         cerca: [
-          { n: "Basílica de Santa María del Mar", d: "La 'Catedral del Mar' en El Born: gótico catalán puro y gratis fuera del horario de culto.", free: true },
+          { n: "Hospital de Sant Pau", d: "Joya modernista de Domènech i Montaner, a ~10 min de la Sagrada Família. Por fuera es gratis y espectacular.", free: true },
         ],
       },
       {
-        day: 2, date: "19 Ene", city: "Barcelona", title: "Gaudí, Ciutadella y paseo en barco",
-        map: { area: "Pg. de Gràcia → Ciutadella → Port Vell", points: [
-          { n: "Casa Batlló & La Pedrera", note: "Paseo de Gracia, a 2 cuadras una de otra", how: "Metro L2/L3/L4 estación Passeig de Gràcia; salida directa a la avenida." },
+        day: 2, date: "19 Ene", city: "Barcelona", title: "Gaudí, Gótico y paseo en barco",
+        map: { area: "Pg. de Gràcia → Gótico → Ciutadella → Port Vell", points: [
+          { n: "Casa Batlló & La Pedrera", note: "Fachadas modernistas en el Passeig de Gràcia (por fuera)", how: "Metro L2/L3/L4 'Passeig de Gràcia'; ambas en la misma avenida, a 2 cuadras." },
+          { n: "Catedral de Barcelona", note: "Catedral gótica del Barrio Gótico", how: "Metro L4 'Jaume I' o L3 'Liceu' + 5 min a pie hasta la Plaça de la Seu." },
+          { n: "Mercat de la Boqueria", note: "El mercado tradicional de Las Ramblas", how: "Metro L3 'Liceu': el mercado está justo en Las Ramblas, a pasos de la salida." },
           { n: "Arco de Triunfo & Parc de la Ciutadella", note: "Arc de Triomf y el gran parque (Cascada Monumental dentro)", how: "Metro L1 hasta 'Arc de Triomf'; el parque está a 3 min a pie." },
           { n: "Plaza de Catalunya", note: "El corazón de la ciudad", how: "Metro L1/L3/L6/L7 'Catalunya'; conecta Pg. de Gràcia con Las Ramblas." },
           { n: "Tour en barco (Las Golondrinas)", note: "Paseo por el puerto", how: "Metro L3 'Drassanes'; el embarcadero está en el Port Vell, al pie de Las Ramblas." },
         ]},
         blocks: [
           { period: "Mañana", items: [
-            { type: "Atracción", name: "Casa Batlló y La Pedrera", desc: "Salida temprana a las dos joyas modernistas de Gaudí en el Paseo de Gracia (reserva online para evitar fila)." },
+            { type: "Atracción", name: "Casa Batlló y La Pedrera (por fuera)", desc: "Arranca por el Passeig de Gràcia viendo las dos fachadas modernistas de Gaudí desde la calle." },
+            { type: "Atracción", name: "Barrio Gótico y Catedral de Barcelona", desc: "Baja al Gótico: callejuelas medievales, Plaça Reial y la catedral (claustro con las ocas 🦢)." },
+            { type: "Comida", name: "Mercat de la Boqueria", desc: "El mercado tradicional de Las Ramblas: zumos, jamón y puestos para picar algo." },
           ]},
           { period: "Mediodía", items: [
             { type: "Atracción", name: "Arco de Triunfo y Parc de la Ciutadella", desc: "El Arc de Triomf y el parque más bonito de la ciudad, con la Cascada Monumental (gratis)." },
@@ -336,15 +339,18 @@
           ]},
         ],
         food: [
-          { n: "El Nacional (Pg. de Gràcia)", d: "Elegante mercado gastronómico multiespacio, perfecto para el mediodía.", p: "€20–35 p/p" },
+          { n: "Mercat de la Boqueria", d: "El mercado tradicional para picar: jamón, zumos y pescado fresco.", p: "€8–15" },
+          { n: "El Nacional (Pg. de Gràcia)", d: "Elegante mercado gastronómico multiespacio.", p: "€20–35 p/p" },
           { n: "La Pubilla (Gràcia)", d: "Cocina catalana de mercado.", p: "€25–35 p/p" },
         ],
         shopping: [
           { n: "Portal de l'Àngel (Pl. Catalunya)", d: "La gran calle comercial peatonal de Barcelona." },
+          { n: "El Born", d: "Boutiques de diseño y artesanía junto al Museo Picasso." },
           { n: "Qué comprar", d: "Chocolate, embutidos envasados, cerámica catalana." },
         ],
         cerca: [
-          { n: "Tour en barco Las Golondrinas", d: "El clásico paseo en barco del puerto de Barcelona (unos 40 min). Compra el ticket en el embarcadero o en su web.", price: "~€9–16" },
+          { n: "Basílica de Santa María del Mar", d: "La 'Catedral del Mar' en El Born: gótico catalán puro y gratis fuera del horario de culto.", free: true },
+          { n: "Tour en barco Las Golondrinas", d: "El clásico paseo en barco del puerto (unos 40 min). Ticket en el embarcadero o en su web.", price: "~€9–16" },
         ],
       },
       {
