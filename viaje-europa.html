@@ -272,6 +272,7 @@
     const ITINERARY = [
       {
         day: 1, date: "18 Ene", city: "Barcelona", title: "Llegada piola: Sagrada y Diagonal",
+        transfer: { from: "Santiago de Chile", to: "Barcelona", mode: "Vuelo Air Canada (ida)", detail: "✅ AC53 Santiago 17 Ene 08:25 → Montreal · escala · AC822 Montreal 20:00 → Barcelona, llegada 18 Ene 09:35 · reserva C4JPOK", icon: "Plane" },
         map: { area: "Sagrada Família & Avinguda Diagonal", points: [
           { n: "Sagrada Família", note: "✅ Entrada reservada 15:45 · loc. 112882339", how: "Metro L2 o L5 hasta la parada Sagrada Família: sales justo frente a la basílica." },
           { n: "Avinguda Diagonal", note: "Paseo tranquilo por la gran avenida", how: "La Diagonal pasa a pocas cuadras de la Sagrada; camínala con calma hacia el centro." },
@@ -434,6 +435,7 @@
           { n: "Giardino degli Aranci", d: "El jardín de los naranjos en el Aventino, con vista al Tíber y a San Pedro.", free: true },
           { n: "La Cerradura de Aventino", d: "El secreto mejor guardado de Roma: asómate al ojo de la cerradura de la Orden de Malta y verás la cúpula de San Pedro perfectamente enmarcada por un seto. ¡Mágico!", free: true },
           { n: "Barrio Testaccio", d: "Cruzando el río: el barrio más auténtico y popular para comer cocina romana de verdad." },
+          { n: "⚽ Tour Stadio Olímpico (opcional)", d: "Visita el estadio de la Roma y la Lazio (Sport e Salute). Abre 10:00–18:00 salvo días de partido; ~15 €. Como este día tienes la tarde libre, calza perfecto. Entrada por las tribunas Monte Mario (Via dei Gladiatori 2).", url: "https://stadioolimpicotour.vivaticket.it", price: "~15 €" },
         ],
       },
       {
@@ -612,6 +614,9 @@
           { n: "Marché Saint-Pierre", d: "Telas y recuerdos al pie de Montmartre." },
           { n: "Qué comprar", d: "Cuadros de artistas locales, imanes de la Torre Eiffel, té." },
         ],
+        cerca: [
+          { n: "⚽ Tour Parc des Princes (opcional)", d: "Estadio del PSG: césped, vestuarios y sala de prensa con audioguía en 8 idiomas (~1h30). Desde 17 €, cerrado los días de partido. Buen plan para la mañana si eres fan del fútbol. Punto de encuentro: Porte L (frente a la tienda del PSG).", url: "https://stadiumtour.psg.fr/en/", price: "desde 17 €" },
+        ],
       },
       {
         day: 10, date: "27 Ene", city: "Londres", title: "Eurostar, Westminster y Tower Bridge",
@@ -680,6 +685,7 @@
         ],
         cerca: [
           { n: "23 Berwick Street", d: "En el Soho: la calle de la portada de Oasis, (What's the Story) Morning Glory? Imperdible para fans.", free: true },
+          { n: "⚽ Tour Tottenham Hotspur Stadium (opcional)", d: "Stadium Tour + el Dare Skywalk (subida a la cima del techo del estadio). Este día tienes la tarde libre antes del musical (19:30). Está en el norte de Londres: planifica el transporte. Reserva en la web del club (desde ~£40).", url: "https://www.tottenhamhotspur.com", price: "desde £40" },
         ],
       },
       {
@@ -882,6 +888,19 @@
     const GUIDE = {
       Barcelona: {
         intro: "Capital catalana del modernismo: Gaudí en cada esquina, mar Mediterráneo y una vida de calle vibrante. Es compacta, muy caminable y con un metro excelente para moverse.",
+        idioma: {
+          lengua: "🗣️ Español (castellano) y catalán",
+          nota: "Con español te entiendes perfecto en todos lados; unas palabras en catalán siempre caen bien.",
+          frases: [
+            { es: "Hola", loc: "Hola" },
+            { es: "Gracias", loc: "Gràcies", pron: "grá-sies" },
+            { es: "Por favor", loc: "Si us plau", pron: "sis-pláu" },
+            { es: "Buenos días", loc: "Bon dia", pron: "bon día" },
+            { es: "Adiós", loc: "Adéu", pron: "a-déu" },
+            { es: "¿Cuánto es?", loc: "Quant és?", pron: "kuant es" },
+            { es: "La cuenta, por favor", loc: "El compte, si us plau" },
+          ],
+        },
         must: [
           { n: "Cascada Monumental de la Ciutadella", d: "Visita fija y gratis: una cascada monumental de aire barroco (en la que colaboró un joven Gaudí) dentro del parque más bonito de la ciudad.", free: true },
         ],
@@ -896,6 +915,20 @@
 
       Roma: {
         intro: "La ciudad eterna: 3.000 años de historia a cielo abierto. Camina mucho, valida siempre tu billete y combina los grandes monumentos con barrios auténticos como Trastevere y Testaccio.",
+        idioma: {
+          lengua: "🗣️ Italiano",
+          nota: "Se parece mucho al español; con estas palabras y una sonrisa te apañas en todos lados.",
+          frases: [
+            { es: "Hola", loc: "Ciao", pron: "chao" },
+            { es: "Gracias", loc: "Grazie", pron: "grá-tsie" },
+            { es: "Por favor", loc: "Per favore", pron: "per fa-vó-re" },
+            { es: "Buenos días", loc: "Buongiorno", pron: "buon-yór-no" },
+            { es: "Perdón / disculpe", loc: "Scusi", pron: "scú-si" },
+            { es: "¿Cuánto cuesta?", loc: "Quanto costa?", pron: "kuán-to kós-ta" },
+            { es: "La cuenta, por favor", loc: "Il conto, per favore" },
+            { es: "No entiendo", loc: "Non capisco", pron: "non ca-pís-co" },
+          ],
+        },
         entradas: [
           { n: "Coliseo Romano", price: "18 € (2026)", url: "https://ticketing.colosseo.it", d: "Cómpralo en la web oficial. La entrada incluye Foro Romano y Palatino." },
           { n: "Museos Vaticanos", price: "desde 20 €", url: "https://www.museivaticani.va", d: "Compra con antelación en la web oficial para evitar colas enormes (incluye Capilla Sixtina)." },
@@ -941,6 +974,20 @@
 
       "París": {
         intro: "La ciudad de la luz: museos de talla mundial, bulevares elegantes y rincones de postal. Muchísimo se disfruta gratis solo paseando por sus barrios y orillas del Sena.",
+        idioma: {
+          lengua: "🗣️ Francés",
+          nota: "Empieza SIEMPRE con 'Bonjour' antes de pedir algo: para los franceses el saludo es clave y abre puertas.",
+          frases: [
+            { es: "Hola / Buenos días", loc: "Bonjour", pron: "bon-yúr" },
+            { es: "Gracias", loc: "Merci", pron: "mer-sí" },
+            { es: "Por favor", loc: "S'il vous plaît", pron: "sil vu ple" },
+            { es: "Perdón", loc: "Pardon / Excusez-moi", pron: "par-dón" },
+            { es: "¿Habla español/inglés?", loc: "Parlez-vous espagnol/anglais?", pron: "par-lé vu…" },
+            { es: "¿Cuánto es?", loc: "C'est combien?", pron: "se com-bién" },
+            { es: "La cuenta, por favor", loc: "L'addition, s'il vous plaît" },
+            { es: "Adiós", loc: "Au revoir", pron: "o re-vuár" },
+          ],
+        },
         gratis: [
           { n: "Jardines de Luxemburgo", d: "El jardín más elegante de París, perfecto para pasear." },
           { n: "Catedral de Notre Dame", d: "Joya gótica de la Île de la Cité (exterior y, según reapertura, interior)." },
@@ -965,6 +1012,20 @@
 
       Londres: {
         intro: "Cosmopolita, multicultural y con muchísimos museos gratis. La clave es moverse bien con tarjeta contactless/Oyster y aprovechar mercados y barrios con personalidad propia.",
+        idioma: {
+          lengua: "🗣️ Inglés",
+          nota: "Son súper educados: usa 'please', 'sorry' y 'thank you' todo el tiempo y te irá genial.",
+          frases: [
+            { es: "Hola", loc: "Hello / Hi" },
+            { es: "Gracias", loc: "Thank you", pron: "zénk-iu" },
+            { es: "Por favor", loc: "Please", pron: "plis" },
+            { es: "Perdón / disculpe", loc: "Sorry / Excuse me", pron: "sóri / eks-quiús mi" },
+            { es: "¿Cuánto cuesta?", loc: "How much is it?", pron: "jáo mach is it" },
+            { es: "La cuenta, por favor", loc: "Can I have the bill, please?" },
+            { es: "¿Dónde está…?", loc: "Where is…?", pron: "wér is" },
+            { es: "No entiendo", loc: "I don't understand", pron: "ai dont an-der-stánd" },
+          ],
+        },
         tips: [
           { icon: "CreditCard", n: "No compres billetes sueltos", d: "Usa una tarjeta contactless o la Oyster: tienen tope diario (daily cap) y salen mucho más baratas que los billetes individuales." },
           { icon: "Bus", n: "Del aeropuerto al centro", d: "Puedes usar el bus National Express, o la Piccadilly line del metro (Tube) directa desde Heathrow." },
@@ -1187,7 +1248,7 @@
       );
     };
 
-    const DayCard = ({ d, open, onToggle }) => {
+    const DayCard = ({ d, open, onToggle, onJump, prevDay, nextDay }) => {
       const theme = CITY[d.city] || CITY.Barcelona;
       return (
         <div className={cls("group overflow-hidden rounded-3xl border-2 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl", open ? cls("shadow-xl ring-2", theme.ring) : "border-stone-100 hover:border-stone-200")}
@@ -1298,6 +1359,25 @@
                   <MapPanel map={d.map} city={d.city} />
                 </div>
               </div>
+
+              {/* Navegación rápida entre días */}
+              {onJump && (
+                <div className="mt-4 flex items-center justify-between gap-2 border-t border-stone-100 pt-3">
+                  {prevDay ? (
+                    <button onClick={() => onJump(prevDay.day)} className="inline-flex items-center gap-1 rounded-full bg-stone-100 px-3 py-1.5 text-sm font-bold text-stone-600 transition hover:bg-stone-200">
+                      <Icon name="ChevronLeft" size={16} /> Día {prevDay.day}
+                    </button>
+                  ) : <span />}
+                  <button onClick={onToggle} className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold text-stone-400 transition hover:text-stone-600">
+                    <Icon name="ChevronUp" size={15} /> Cerrar
+                  </button>
+                  {nextDay ? (
+                    <button onClick={() => onJump(nextDay.day)} className={cls("inline-flex items-center gap-1 rounded-full bg-gradient-to-r px-4 py-1.5 text-sm font-bold text-white shadow transition hover:opacity-90", theme.grad)}>
+                      Día {nextDay.day} <Icon name="ChevronRight" size={16} />
+                    </button>
+                  ) : <span />}
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -1332,6 +1412,12 @@
         () => filter === "Todas" ? ITINERARY : ITINERARY.filter(d => d.city === filter),
         [filter]
       );
+      const jump = (dayNum) => {
+        setOpen(dayNum);
+        setTimeout(() => {
+          try { const el = document.getElementById("day-" + dayNum); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch {}
+        }, 70);
+      };
       return (
         <div className="space-y-5">
           {/* Filtros por ciudad */}
@@ -1357,10 +1443,11 @@
           </div>
           <div className="space-y-4">
             {days.map((d, i) => (
-              <div key={d.day} className="animate-fadeUp" style={{ animationDelay: Math.min(i * 0.05, 0.5) + "s" }}>
+              <div key={d.day} id={"day-" + d.day} className="animate-fadeUp scroll-mt-20" style={{ animationDelay: Math.min(i * 0.05, 0.5) + "s" }}>
                 <DayCard d={d}
                   open={open === "all" || open === d.day}
-                  onToggle={() => setOpen(open === d.day ? null : d.day)} />
+                  onToggle={() => setOpen(open === d.day ? null : d.day)}
+                  prevDay={days[i - 1]} nextDay={days[i + 1]} onJump={jump} />
               </div>
             ))}
           </div>
@@ -1603,6 +1690,23 @@
           </Photo>
 
           <div className="grid gap-4 p-4 sm:grid-cols-2">
+            {g.idioma && (
+              <GuideBlock icon="Languages" title="Idioma y frases útiles" tint="text-cyan-700">
+                <p className="text-sm font-semibold text-ink">{g.idioma.lengua}</p>
+                <p className="mb-2 text-[13px] text-stone-500 leading-snug">{g.idioma.nota}</p>
+                <ul className="space-y-1.5">
+                  {g.idioma.frases.map((f, i) => (
+                    <li key={i} className="flex flex-wrap items-baseline gap-x-1.5 border-b border-stone-100 pb-1 text-[13px] last:border-0 last:pb-0">
+                      <span className="text-stone-400">{f.es}</span>
+                      <Icon name="MoveRight" size={11} className="text-cyan-400" />
+                      <span className="font-semibold text-ink">{f.loc}</span>
+                      {f.pron && <span className="italic text-stone-400">({f.pron})</span>}
+                    </li>
+                  ))}
+                </ul>
+              </GuideBlock>
+            )}
+
             {g.tips && (
               <GuideBlock icon="Info" title="Datos importantes" tint="text-sky-700">
                 <ul className="space-y-2.5">
