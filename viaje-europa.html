@@ -620,6 +620,7 @@
         map: { area: "Westminster · South Bank · Tower Bridge", points: [
           { n: "Abadía de Westminster", note: "✅ Entrada 14:30 + audioguía · reserva 35799381", how: "Tube Circle/District/Jubilee hasta 'Westminster' (salida Westminster Abbey)." },
           { n: "Big Ben & Parlamento", note: "Postal junto al Támesis", how: "2 min a pie al salir de la estación de Westminster." },
+          { n: "St. James's Park", note: "Parque real entre Westminster y Buckingham", how: "A pasos de la Abadía; entra por Birdcage Walk o frente a Horse Guards. Lago, pelícanos y la postal del palacio." },
           { n: "London Eye", note: "✅ Entrada 17:30 · reserva 35799277", how: "Cruza el Westminster Bridge a pie (~5 min) hasta la orilla sur." },
           { n: "Tower Bridge", note: "Al atardecer-noche, iluminado", how: "Tube District/Circle hasta 'Tower Hill' + 5 min a pie hasta el puente." },
         ]},
@@ -632,6 +633,7 @@
             { type: "Comida", name: "Almuerzo en pub", desc: "Primer fish & chips o pie en un pub tradicional." },
           ]},
           { period: "Tarde", items: [
+            { type: "Atracción", name: "Paseo por St. James's Park 🦢", desc: "Tras la Abadía, cruza el parque real más bonito de Londres (entre Westminster y Buckingham): lago, pelícanos y la mejor postal del palacio. A 10 min a pie de la Abadía, de camino hacia el río." },
             { type: "Atracción", name: "✅ London Eye · 17:30", desc: "Entrada reservada a las 17:30 (reserva 35799277). La gran noria del South Bank con vistas de toda la ciudad al anochecer." },
           ]},
           { period: "Noche", items: [
@@ -896,6 +898,13 @@
             { es: "La cuenta, por favor", loc: "El compte, si us plau" },
           ],
         },
+        hospedaje: [
+          { n: "🏠 Tu Airbnb (ida, 18–20 Ene)", d: "Reservado. Ojo: check-out muy temprano el 20 (vuelo a Roma 06:05)." },
+          { n: "🏠 Barcelona (regreso, 31 Ene–1 Feb)", d: "⚠️ Esta noche aún está SIN reservar. Busca algo con buena conexión al aeropuerto (vuelo 1 Feb 13:35)." },
+        ],
+        entradas: [
+          { n: "La Pedrera (Casa Milà)", price: "desde ~25 €", url: "https://www.lapedrera.com/en/tickets/", d: "Cómprala SOLO en la web oficial (hay reventa más cara). La opción 'Essential' online evita filas; 'La Pedrera Night' es la visita nocturna con proyección en la azotea." },
+        ],
         must: [
           { n: "Cascada Monumental de la Ciutadella", d: "Visita fija y gratis: una cascada monumental de aire barroco (en la que colaboró un joven Gaudí) dentro del parque más bonito de la ciudad.", free: true },
         ],
@@ -962,6 +971,9 @@
           { n: "Forno Monteforte", addr: "Roma" },
           { n: "Pizza Rustica", addr: "Via Flaminia 24" },
         ],
+        hospedaje: [
+          { n: "🏠 Tu Airbnb (20–24 Ene)", d: "«Alloggio di Marco», anfitrión Marco. Check-in el 20, check-out el 24 (vuelo a París 14:55)." },
+        ],
         tips: [
           { icon: "Ticket", n: "Valida tu billete SIEMPRE", d: "Pica el billete de metro/bus en las máquinas (las amarillas en el bus). Los controles multan fuerte a quien no lo valide." },
         ],
@@ -983,6 +995,9 @@
             { es: "Adiós", loc: "Au revoir", pron: "o re-vuár" },
           ],
         },
+        hospedaje: [
+          { n: "🏠 Tu Airbnb (24–27 Ene)", d: "Apto entero en 16 Rue du Champ de Mars (7º): ¡a 5 min a pie de la Torre Eiffel! Anfitrión Paul. Check-in desde 16:00, check-out hasta 11:00. Cód. HMJDSD9JND." },
+        ],
         gratis: [
           { n: "Jardines de Luxemburgo", d: "El jardín más elegante de París, perfecto para pasear." },
           { n: "Catedral de Notre Dame", d: "Joya gótica de la Île de la Cité (exterior y, según reapertura, interior)." },
@@ -1036,6 +1051,7 @@
           { n: "Camden Market", d: "Moda alternativa, parches, vinilos y recuerdos originales." },
         ],
         hospedaje: [
+          { n: "🏠 Tu alojamiento (27–31 Ene)", d: "The Tachbrook 195 (Loft, hab. 6), en Victoria/Pimlico (SW1): a ~10 min a pie de la Abadía de Westminster y súper conectado. Anfitrión Paul. Check-in desde 15:00, check-out 11:00. Cód. HMPSM53J54." },
           { n: "Covent Garden", d: "El corazón de Londres: lo tienes todo a mano y a pocos pasos." },
           { n: "South Bank", d: "A pasos del Big Ben, el London Eye y el Támesis." },
           { n: "Soho", d: "Para vivir la ciudad de verdad: vida nocturna, teatros y restaurantes." },
@@ -1062,20 +1078,18 @@
     /* ------------------------------------------------------------------ */
     const CHECKLIST = {
       "Reservas y entradas": [
-        "Vuelos BCN→Roma, Roma→París, Londres→BCN",
-        "Tren Eurostar (París→Londres)",
-        "Entrada Sagrada Família (hora fija)",
-        "Entrada Coliseo + Foro Romano",
-        "Museos Vaticanos + Capilla Sixtina",
-        "Museo del Louvre (franja horaria)",
-        "Subida a la Torre Eiffel",
-        "Show del West End (Londres)",
-        "Sky Garden (reserva gratuita)",
-        "Alojamientos en las 4 ciudades",
+        "Vuelos BCN→Roma, Roma→París, Londres→BCN ✓",
+        "Tren Eurostar (París→Londres) ✓",
+        "Entradas confirmadas (Sagrada, Coliseo, Vaticano, Louvre, etc.) ✓",
+        "Airbnb: Barcelona, Roma, París y Londres ✓",
+        "⚠️ Última noche en Barcelona (31 Ene → 1 Feb) — ¡falta reservar!",
+        "Subida a la Torre Eiffel (ticket aparte — ¡se agota!)",
+        "Entrada La Pedrera (opcional, lapedrera.com)",
       ],
       "Documentos": [
-        "Pasaporte vigente (+6 meses)",
-        "Visado/ETIAS o ETA si corresponde",
+        "Pasaporte vigente (+6 meses) — tú y Camila",
+        "UK ETA — OBLIGATORIA para Reino Unido (gov.uk, £20) · tú y Camila",
+        "ETIAS Europa (revisar si ya está vigente en enero)",
         "Seguro de viaje internacional",
         "Copias digitales de documentos",
         "Tarjetas de embarque guardadas offline",
