@@ -1320,7 +1320,44 @@
                     );
                   })}
 
-                  {/* Recomendaciones de la zona (comida + souvenirs + cerca, todo junto) */}
+                  {/* Imperdibles de la zona — sección destacada dentro del día */}
+                  {d.cerca && (
+                    <div className="rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 ring-1 ring-emerald-200 p-4">
+                      <div className="mb-3 flex flex-wrap items-center gap-2">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500 text-white shadow"><Icon name="Sparkles" size={17} /></span>
+                        <h5 className="font-display text-xl font-bold text-ink">Imperdibles de la zona</h5>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
+                          <Icon name="MapPin" size={11} /> {d.map.area}
+                        </span>
+                      </div>
+                      <div className="grid gap-3 sm:grid-cols-2">
+                        {d.cerca.map((c, i) => (
+                          <div key={i} className="flex flex-col rounded-xl bg-white ring-1 ring-emerald-100 p-3.5 transition hover:shadow-md hover:ring-emerald-300">
+                            <div className="mb-1 flex items-start justify-between gap-2">
+                              <span className="font-bold leading-tight text-ink">{c.n}</span>
+                              <MapsBtn q={c.n + (c.addr ? " " + c.addr : "")} city={d.city} sm />
+                            </div>
+                            {(c.free || c.p || c.price || c.addr) && (
+                              <div className="mb-1 flex flex-wrap items-center gap-1.5">
+                                {c.free && <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700"><Icon name="Gift" size={10} /> Gratis</span>}
+                                {(c.p || c.price) && <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-700"><Icon name="Coins" size={10} /> {c.p || c.price}</span>}
+                                {c.addr && <span className="inline-flex items-center gap-0.5 text-[10px] text-stone-400"><Icon name="MapPin" size={9} /> {c.addr}</span>}
+                              </div>
+                            )}
+                            {c.d && <p className="text-[13px] leading-snug text-stone-500">{c.d}</p>}
+                            {c.url && (
+                              <a href={c.url} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}
+                                 className="mt-1 inline-flex items-center gap-1 text-[12px] font-semibold text-sky-600 hover:text-sky-700">
+                                <Icon name="Globe" size={11} /> {c.url.replace(/^https?:\/\//, "")}
+                              </a>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Recomendaciones de la zona (comer + souvenirs) */}
                   <div className="rounded-2xl bg-gradient-to-br from-amber-50 via-rose-50 to-sky-50 ring-1 ring-stone-200 p-4">
                     <div className="mb-3 flex flex-wrap items-center gap-2">
                       <span className="text-2xl">{theme.flag}</span>
@@ -1329,7 +1366,7 @@
                         <Icon name="MapPin" size={11} className="text-wine" /> {d.map.area}
                       </span>
                     </div>
-                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid gap-3 sm:grid-cols-2">
                       <div className="rounded-xl bg-white/80 ring-1 ring-amber-200 p-3">
                         <div className="mb-2 flex items-center gap-1.5 font-bold text-amber-700">
                           <span className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-100"><Icon name="Utensils" size={15} /></span>
@@ -1348,17 +1385,6 @@
                           {d.shopping.map((s, i) => <ZonaItem key={i} item={s} city={d.city} />)}
                         </ul>
                       </div>
-                      {d.cerca && (
-                        <div className="rounded-xl bg-white/80 ring-1 ring-emerald-200 p-3 sm:col-span-2 lg:col-span-1">
-                          <div className="mb-2 flex items-center gap-1.5 font-bold text-emerald-700">
-                            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-100"><Icon name="Sparkles" size={15} /></span>
-                            Imperdibles cerca ✨
-                          </div>
-                          <ul className="space-y-2.5">
-                            {d.cerca.map((c, i) => <ZonaItem key={i} item={c} city={d.city} />)}
-                          </ul>
-                        </div>
-                      )}
                     </div>
                   </div>
                 </div>
