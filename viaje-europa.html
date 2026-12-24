@@ -651,8 +651,9 @@
         ],
       },
       {
-        day: 11, date: "28 Ene", city: "Londres", title: "Notting Hill, Battersea y West End",
-        map: { area: "Notting Hill → Battersea → West End", points: [
+        day: 11, date: "28 Ene", city: "Londres", title: "Abbey Road, Notting Hill y West End",
+        map: { area: "Abbey Road → Notting Hill → Battersea → West End", points: [
+          { n: "Abbey Road", note: "El cruce de los Beatles · ¡tipo 9:00! (temprano)", how: "Tube Jubilee hasta 'St John's Wood' + 5 min a pie hasta el cruce." },
           { n: "Notting Hill", note: "Casas de colores", how: "Tube Central/Circle/District hasta 'Notting Hill Gate'." },
           { n: "Portobello Market", note: "Antigüedades (sáb. más grande)", how: "5 min a pie cuesta abajo desde Notting Hill Gate por Pembridge Rd." },
           { n: "Battersea Power Station", note: "Portada de Pink Floyd (Animals) · atardecer", how: "Northern Line hasta 'Battersea Power Station'; está cruzando el río desde Victoria/Pimlico (tu zona)." },
@@ -660,6 +661,7 @@
         ]},
         blocks: [
           { period: "Mañana", items: [
+            { type: "Atracción", name: "🎸 Abbey Road · ~9:00 (lo primero)", desc: "Arranca tempranito (tipo 9 AM, menos gente) recreando la mítica foto del cruce de los Beatles frente a los estudios. Desde St John's Wood, baja luego hacia Notting Hill." },
             { type: "Atracción", name: "Notting Hill", desc: "Calles de casas pastel y fachadas fotogénicas del oeste de Londres." },
           ]},
           { period: "Mediodía", items: [
@@ -685,19 +687,18 @@
         ],
         cerca: [
           { n: "23 Berwick Street", d: "En el Soho: la calle de la portada de Oasis, (What's the Story) Morning Glory? Imperdible para fans.", free: true },
+          { n: "Denmark Street (Tin Pan Alley)", d: "La calle de las tiendas de guitarras y la historia del rock londinense, en el centro (cerca del West End).", free: true },
         ],
       },
       {
-        day: 12, date: "29 Ene", city: "Londres", title: "Música y magia: Abbey Road + Harry Potter ⚡🎸",
-        map: { area: "Abbey Road · Warner Bros Studio · Soho", points: [
-          { n: "Abbey Road", note: "El cruce de los Beatles · ¡tipo 9:00! (prioridad)", how: "Tube Jubilee hasta 'St John's Wood' + 5 min a pie hasta el cruce." },
+        day: 12, date: "29 Ene", city: "Londres", title: "El mundo de Harry Potter ⚡",
+        map: { area: "Warner Bros Studio · Támesis", points: [
           { n: "Warner Bros Studio Tour (Harry Potter)", q: "Warner Bros Studio Tour London Making of Harry Potter", note: "El estudio real de las pelis (Leavesden) · reserva con hora", how: "Tube a 'Euston' + tren a 'Watford Junction' (~20 min) + shuttle del estudio; o el combo con transporte incluido." },
-          { n: "Ronnie Scott's (Soho)", note: "Club de jazz legendario (noche, opcional)", how: "Tube 'Leicester Square' o 'Tottenham Court Rd' + 5 min a pie." },
+          { n: "Paseo en bote por el Támesis", q: "Westminster Pier Thames river cruise London", note: "Noche piola: Londres iluminado desde el río", how: "Crucero por el Támesis (salen de Westminster o Tower Pier); el combo del tour suele incluirlo." },
         ]},
         blocks: [
           { period: "Mañana", items: [
-            { type: "Atracción", name: "⭐ Abbey Road · ~9:00 (lo primero)", desc: "Arranca tempranito (tipo 9 AM, mucho menos gente) recreando la mítica foto del cruce de los Beatles frente a los estudios. Es la prioridad del día." },
-            { type: "Transporte", name: "Traslado a Warner Bros Studio", desc: "Desde St John's Wood: Tube a Euston + tren a Watford Junction (~20 min) + shuttle del estudio. Si reservas el combo, suele incluir transporte desde el centro." },
+            { type: "Transporte", name: "Mañana tranquila + traslado al estudio", desc: "Desayuna con calma y sal hacia Warner Bros: Tube a Euston + tren a Watford Junction (~20 min) + shuttle del estudio. Si reservaste el combo, suele incluir el transporte desde el centro." },
           ]},
           { period: "Mediodía", items: [
             { type: "Atracción", name: "⚡ Warner Bros Studio Tour — The Making of Harry Potter", desc: "El estudio real donde se filmaron las películas (Leavesden): el Gran Comedor, el Callejón Diagon, el Expreso de Hogwarts y más. Entrada con hora reservada; dedícale ~3,5–4 h. ¡Resérvalo con antelación, se agota!" },
@@ -706,21 +707,20 @@
             { type: "Atracción", name: "⚡ Sigues en el mundo mágico", desc: "La visita es larga y para disfrutarla con calma: prueba la cerveza de mantequilla y piérdete por los sets antes de volver al centro." },
           ]},
           { period: "Noche", items: [
-            { type: "Comida", name: "Cena relajada / jazz en Soho (opcional)", desc: "De vuelta en el centro, cena tranquila y, si queda energía, un poco de jazz en Ronnie Scott's (Soho). ¡Día intenso y mágico! 🪄" },
+            { type: "Atracción", name: "🛥️ Paseo en bote por el Támesis", desc: "Cierra el día tranqui con un crucero por el río: Londres iluminado de noche (Big Ben, London Eye y Tower Bridge desde el agua). El combo del tour de Harry Potter suele incluir este paseo. Cena a bordo o al bajar." },
           ]},
         ],
         food: [
           { n: "Studio / Backlot Café", addr: "Warner Bros Studio, Leavesden", d: "En el propio estudio: cafés, comida y la famosa cerveza de mantequilla.", p: "£8–18" },
-          { n: "Cena en Soho", addr: "Soho, Londres", d: "De vuelta al centro: mil opciones para cenar antes del jazz.", p: "£15–25 p/p" },
+          { n: "Cena junto al río", addr: "South Bank, Londres", d: "Tras el crucero: cena tranquila en el South Bank con vista al Támesis.", p: "£15–25 p/p" },
         ],
         shopping: [
           { n: "Tienda del Warner Bros Studio", d: "Varitas, bufandas de las casas de Hogwarts y todo el merch oficial de Harry Potter." },
-          { n: "Qué comprar", d: "Varita, bufanda de tu casa, cerveza de mantequilla envasada y vinilos/camisetas de bandas." },
+          { n: "Qué comprar", d: "Varita, bufanda de tu casa de Hogwarts y cerveza de mantequilla envasada." },
         ],
         cerca: [
           { n: "⚡ Warner Bros Studio Tour — reservar", d: "Entrada con hora (¡se agota!). Hay combos con transporte desde el centro e incluso con crucero por el Támesis. Resérvalo con antelación.", url: "https://www.getyourguide.com/es-es/londres-l57/londres-tour-de-los-estudios-warner-bros-y-paseo-en-barco-por-el-tamesis-t469400", price: "£" },
           { n: "Leadenhall Market (Callejón Diagon)", d: "La galería victoriana de la City que sirvió de Callejón Diagon en Harry Potter: vale la foto si te queda un rato otro día.", free: true },
-          { n: "Denmark Street (Tin Pan Alley)", d: "La calle de las tiendas de guitarras y la historia del rock londinense, en el centro.", free: true },
         ],
       },
       {
