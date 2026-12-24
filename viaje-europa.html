@@ -649,6 +649,12 @@
           { n: "Tienda del Parlamento", d: "Souvenirs oficiales de Westminster." },
           { n: "Qué comprar", d: "Té (English Breakfast), galletas shortbread, imanes de cabinas rojas." },
         ],
+        cerca: [
+          { n: "📸 Portada de Marco Antonio Solís (Big Ben)", q: "Westminster Bridge Big Ben view London", d: "¡El spot de la portada de 'Trozos de Mi Alma 2'! Sentado en el parapeto de piedra con el Big Ben y el Parlamento al otro lado del río, desde Westminster Bridge / el South Bank (junto a las farolas con peces del Támesis). Justo de camino al London Eye.", free: true },
+          { n: "📞 Cabina roja + Big Ben", q: "red telephone box Parliament Square", d: "LA foto más icónica de Londres: la cabina telefónica roja con el Big Ben detrás. En la esquina norte de Parliament Square, a pasos de la Abadía.", free: true },
+          { n: "🧱 Andén 9¾ (King's Cross)", q: "Platform 9 3/4 King's Cross", d: "Llegas justo al lado (St Pancras): pásate a King's Cross por la foto empujando el carrito hacia el andén de Hogwarts. Hay tienda de Harry Potter al lado.", free: true },
+          { n: "🐎 Horse Guards Parade", q: "Horse Guards Parade London", d: "Entre St. James's Park y Westminster: los guardias reales a caballo. Muy fotogénico y gratis.", free: true },
+        ],
       },
       {
         day: 11, date: "28 Ene", city: "Londres", title: "Abbey Road, Notting Hill y West End",
@@ -686,6 +692,8 @@
           { n: "Poundland (£1)", d: "Todo a ~£1; el lugar más barato para souvenirs y snacks." },
         ],
         cerca: [
+          { n: "🚪 La puerta azul de Notting Hill", q: "280 Westbourne Park Road blue door Notting Hill", d: "La famosa puerta azul de la peli 'Notting Hill' (280 Westbourne Park Rd) y las casas de colores de Lancaster Rd y St Luke's Mews: foto obligada.", free: true },
+          { n: "📞 Cabina roja en Albert Bridge", q: "red phone box Albert Bridge Chelsea", d: "De camino a Battersea: una cabina roja clásica junto al precioso Albert Bridge (Chelsea), lindísimo al atardecer.", free: true },
           { n: "23 Berwick Street", d: "En el Soho: la calle de la portada de Oasis, (What's the Story) Morning Glory? Imperdible para fans.", free: true },
           { n: "Denmark Street (Tin Pan Alley)", d: "La calle de las tiendas de guitarras y la historia del rock londinense, en el centro (cerca del West End).", free: true },
         ],
@@ -755,6 +763,8 @@
           { n: "Chelsea FC Megastore", d: "En Stamford Bridge: camisetas y merch del club." },
         ],
         cerca: [
+          { n: "📞 Cabinas rojas de Covent Garden (Broad Court)", q: "red telephone boxes Broad Court Covent Garden", d: "La fila de 5 cabinas rojas frente al Royal Opera House: la foto clásica de cabinas en hilera, en pleno Covent Garden.", free: true },
+          { n: "🌈 Neal's Yard", q: "Neal's Yard Covent Garden", d: "Un patio secreto y súper colorido escondido en Covent Garden: de los rincones más fotogénicos de Londres.", free: true },
           { n: "Museo de Historia Natural", d: "Entrada gratis, pero reserva tu ticket con antelación en la web oficial.", url: "https://www.nhm.ac.uk", price: "Gratis (reserva)", free: true },
           { n: "Chelsea FC — entradas ✅", d: "¡Ya tienes 2 entradas! Chelsea vs Nottingham Forest, sáb 30 ~17:30 (pedido #2141273, livefootballtickets).", url: "https://www.chelseafc.com/en/tickets", price: "reservado" },
         ],
@@ -1372,7 +1382,7 @@
                           <div key={i} className="flex flex-col rounded-xl bg-white ring-1 ring-emerald-100 p-3.5 transition hover:shadow-md hover:ring-emerald-300">
                             <div className="mb-1 flex items-start justify-between gap-2">
                               <span className="font-bold leading-tight text-ink">{c.n}</span>
-                              <MapsBtn q={c.n + (c.addr ? " " + c.addr : "")} city={d.city} sm />
+                              <MapsBtn q={c.q || (c.n + (c.addr ? " " + c.addr : ""))} city={d.city} sm />
                             </div>
                             {(c.free || c.p || c.price || c.addr) && (
                               <div className="mb-1 flex flex-wrap items-center gap-1.5">
